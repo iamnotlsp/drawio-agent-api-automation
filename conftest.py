@@ -1,13 +1,15 @@
 import platform
+from datetime import datetime
 from importlib.metadata import version
 from os import getenv
 from pathlib import Path
 from uuid import uuid4
 
+import allure
 import pytest
 
 from api_client import ApiClient
-from testdata import NO_CREDIT_USER_PREFIX
+from testdata import GROUP_BUY_CREDITS, GROUP_BUY_GOODS_ID, GROUP_BUY_GOODS_NAME, NO_CREDIT_USER_PREFIX
 
 
 def pytest_addoption(parser):
@@ -29,6 +31,14 @@ def pytest_addoption(parser):
         default=None,
         help="拼团服务回调 DrawIOAgent 时使用的内部地址"
     )
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_collection_modifyitems(items):
+    items.sort(key=lambda item: item.get_closest_marker("agent_eval") is not None)
+    for item in items:
+        suite = "Agent 评测" if item.get_closest_marker("agent_eval") else "接口回归"
+        item.add_marker(allure.parent_suite(suite))
 
 
 def pytest_sessionfinish(session, exitstatus):
@@ -157,6 +167,24 @@ def no_credit_user_id():
         f"{NO_CREDIT_USER_PREFIX}-"
         f"{uuid4().hex[:8]}"
     )
+
+
+@pytest.fixture
+def funded_user(api_client):
+    user_id = f"pytest-sse-{uuid4().hex}"
+    response = api_client.post("/api/v1/credit/purchase_credit_order", json={
+        "userId": user_id,
+        "orderId": f"{uuid4().int % 10**12:012d}",
+        "outTradeNo": f"{uuid4().int % 10**12:012d}",
+        "goodsId": GROUP_BUY_GOODS_ID,
+        "goodsName": GROUP_BUY_GOODS_NAME,
+        "credits": GROUP_BUY_CREDITS,
+        "payPrice": 12.9,
+        "paidTime": datetime.now().isoformat(timespec="milliseconds"),
+    })
+    assert response.status_code == 200
+    assert response.json()["code"] == "0000"
+    return user_id
 
 
 @pytest.fixture

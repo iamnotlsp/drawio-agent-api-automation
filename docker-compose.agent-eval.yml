@@ -1,0 +1,10 @@
+services:
+  drawio-agent:
+    environment:
+      AI_AGENT_EVAL_TRACE_ID_ENABLED: "true"
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:?Set LANGFUSE_BASE_URL for Agent evaluation}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?Set LANGFUSE_PUBLIC_KEY for Agent evaluation}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?Set LANGFUSE_SECRET_KEY for Agent evaluation}
+      LANGFUSE_CAPTURE_CONTENT: "true"
+      LANGFUSE_MAX_CONTENT_CHARS: "16000"
+      ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS: "false"

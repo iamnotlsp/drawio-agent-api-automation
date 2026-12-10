@@ -1,13 +1,11 @@
-from datetime import datetime
 from decimal import Decimal
-from uuid import uuid4
 from xml.etree import ElementTree
 
 import allure
 import pytest
 
 from helpers.diagram_images import build_simple_flowchart_data_url
-from testdata import GROUP_BUY_CREDITS, GROUP_BUY_GOODS_ID, GROUP_BUY_GOODS_NAME
+from testdata import GROUP_BUY_CREDITS
 
 
 TEXT_RUN = "/api/v1/chat_stream_v2"
@@ -15,24 +13,6 @@ IMAGE_RUN = "/api/v1/analyze_diagram_image_stream"
 SSE_ACCEPT = {"Accept": "text/event-stream"}
 TERMINAL_EVENTS = {"run_completed", "run_failed", "run_cancelled"}
 pytestmark = pytest.mark.regression
-
-
-@pytest.fixture
-def funded_user(api_client):
-    user_id = f"pytest-sse-{uuid4().hex}"
-    response = api_client.post("/api/v1/credit/purchase_credit_order", json={
-        "userId": user_id,
-        "orderId": f"{uuid4().int % 10**12:012d}",
-        "outTradeNo": f"{uuid4().int % 10**12:012d}",
-        "goodsId": GROUP_BUY_GOODS_ID,
-        "goodsName": GROUP_BUY_GOODS_NAME,
-        "credits": GROUP_BUY_CREDITS,
-        "payPrice": 12.9,
-        "paidTime": datetime.now().isoformat(timespec="milliseconds"),
-    })
-    assert response.status_code == 200
-    assert response.json()["code"] == "0000"
-    return user_id
 
 
 def _account_credits(api_client, user_id):

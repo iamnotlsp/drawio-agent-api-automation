@@ -13,8 +13,8 @@
 
 ## 测试结果
 
-当前收集 **59 条**用例。DrawIOAgent 31 条，拼团系统 27 条，`tests/e2e` 目录 1 条。
-一条 `ai_quality` 用于手动评测，其余 58 条会被 CI 的测试筛选选中。
+当前收集 **69 条**用例。DrawIOAgent 接口 31 条，拼团系统 27 条，`tests/e2e` 目录 1 条，`tests/agent_eval` 目录 10 条。
+CI 执行 58 条接口回归和 10 道 Agent 评测。一条交互式画布冒烟用例仍可手动运行。
 原先标记为 `xfail` 的 12 条用例已恢复为普通回归用例。
 
 以下为第 10 次 GitHub Actions 回归的历史结果，发生在清理旧接口用例和修复缺陷之前。
@@ -28,9 +28,8 @@
 | 非预期失败 | 0 |
 | AI 质量手动评测 | 2 |
 
-按指令局部改图依赖真实大模型输出，标记为 `ai_quality` 供手动评测。
-
 Allure 在线报告已发布到 GitHub Pages，可通过上方链接直接访问。
+在 Suites 中打开「接口回归」或「Agent 评测」。每道 Agent 题会显示三项判定，详情里有评分理由、生成图的 XML 和 Langfuse 运行记录。
 本地报告入口为 `docs/index.html`。
 
 ## 覆盖范围
@@ -176,7 +175,7 @@ python -m pytest -v
 python -m pytest -m "not ai_quality" -v
 ```
 
-单独执行 AI 画布局部修改评测：
+执行全部 AI 质量评测：
 
 ```powershell
 python -m pytest -m ai_quality -v -s
@@ -238,6 +237,47 @@ docker compose -f docker-compose.test.yml down -v --remove-orphans
 
 `down -v` 会删除本轮 MySQL 测试数据卷，保证下一轮从干净数据开始。
 
+## Agent 评测
+
+固定题目位于 `tests/agent_eval/cases/`，两张参考图和三份初始画布位于 `tests/agent_eval/assets/`。
+
+| 类别 | 题目 |
+| --- | --- |
+| 文本生图（5） | 库存检查、新员工入职、稿件审核与返工、支付失败重试、并行构建与发布检查 |
+| 上传图生图（2） | 根据截图重建客服工单图、根据手绘图重建预约流程 |
+| 局部修改（2） | 只改一个节点的文字、在指定连线上插入一步 |
+| 风格修改（1） | 统一成蓝灰色系 |
+
+Python 检查必要节点、分支标签和连线方向，对改图题还会检查原有元素及其布局、样式是否按题目要求保留。Python 检查决定 pytest 是否通过。
+LLM 裁判分别判断 Agent 使用的模型及工具、最终图是否符合题意。Allure 记录三项结果、判定证据和 Langfuse trace 链接，裁判或评分接口不可用时也会记录原因。
+
+在本机终端设置 `DASHSCOPE_API_KEY`、`LANGFUSE_BASE_URL`、`LANGFUSE_PUBLIC_KEY` 和 `LANGFUSE_SECRET_KEY`。
+评测使用的裁判由 `AGENT_EVAL_JUDGE_MODEL` 指定，默认 `qwen-plus`，应与被测 Agent 使用的模型不同。
+评测 Compose 配置启用调用正文采集，适用于这类固定测试题。
+
+先打包包含 Langfuse 导出配置的 DrawIOAgent，然后在本测试仓库根目录执行：
+
+```powershell
+mvn -f E:/javaProject/DrawIOAgent-standalone/pom.xml -pl ai-agent-scaffold-app -am package -DskipTests
+
+docker compose -p drawio-agent-eval -f docker-compose.test.yml -f docker-compose.agent-eval.yml up -d --build drawio-agent
+
+$evalResults = Join-Path $env:TEMP ("drawio-agent-eval-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+python -X utf8 -m pytest tests/agent_eval -m agent_eval --base-url http://127.0.0.1:18091 --alluredir $evalResults -q -s
+allure serve $evalResults
+```
+
+只跑指定题目时加上 `-k`，例如 `-k inventory-rename` 只跑节点改名题。
+
+看到智能体配置接口就绪后再运行 pytest。评测环境使用本机默认测试端口，请在常规回归结束后启动。
+检查 Allure 中的 `diagram_structure`、`execution_quality` 和 `diagram_quality` 三项结果。
+Langfuse 根据 trace ID 关联这次评测；应用的 OpenTelemetry 批量导出和 Cloud 评分显示可能有延迟。
+结束后用相同的两份 Compose 文件停止评测环境：
+
+```powershell
+docker compose -p drawio-agent-eval -f docker-compose.test.yml -f docker-compose.agent-eval.yml down -v
+```
+
 ## 应用推送与接口回归
 
 应用源码位于独立的 [DrawIOAgent 仓库](https://github.com/iamnotlsp/DrawIOAgent)。
@@ -249,6 +289,7 @@ docker compose -f docker-compose.test.yml down -v --remove-orphans
 2. 创建仅授权本测试仓库的 fine-grained PAT，仓库权限 `Actions` 设为 `Read and write`。
 3. 在 **应用仓库**的 `Settings → Secrets and variables → Actions` 添加 Secret `API_REGRESSION_DISPATCH_TOKEN`，然后推送应用工作流。
 4. 保持带 `drawio-api` 标签的 Windows 自托管 Runner 在线。测试仓库仍需要 `DASHSCOPE_API_KEY` 和 Runner 上的拼团工程。拼团初始化脚本默认位于 `E:/javaProject/.drawio-ci/group_buy_market.sql`，可用测试仓库变量 `GROUP_BUY_INIT_SQL` 覆盖。
+5. 在 **测试仓库**添加 Actions Variable `LANGFUSE_BASE_URL` 和 Actions Secrets `LANGFUSE_PUBLIC_KEY`、`LANGFUSE_SECRET_KEY`。被测提交需要支持 Langfuse 导出和 SSE `trace_context` 事件，Agent 评测才能关联对应的运行记录。
 
 独立应用仓库需要认证访问。在 **测试仓库**添加 `DRAWIO_AGENT_CHECKOUT_TOKEN`，权限限定为读取 DrawIOAgent 仓库内容，供 Runner 按 SHA 检出。
 
@@ -261,7 +302,8 @@ DrawIOAgent 推送到 main
   → Maven 构建 DrawIOAgent 与 Runner 上的 group-buy-market
   → Docker Compose 创建 MySQL、Redis、RabbitMQ 和两个业务服务
   → 等待 18091/18092 业务接口就绪
-  → pytest 执行回归并在 Allure 中记录被测 SHA
+  → pytest 先执行接口回归，再执行 Agent 评测
+  → 生成同一份 Allure 报告，记录被测 SHA
   → always() 清理容器、网络和测试数据卷
   → 上传 Allure Artifacts
   → 提交最新 docs 报告

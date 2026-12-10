@@ -1,0 +1,43 @@
+{
+  "title": "修改风格：统一成蓝灰色系",
+  "caseId": "order-blue-palette-v1",
+  "mode": "canvas",
+  "asset": "order_palette_canvas.drawio",
+  "prompt": "请只调整当前订单图的配色，统一成蓝灰色系。将全部节点的填充色设置为 #E8EEF5，全部节点的边框颜色设置为 #34516D，全部连线的颜色设置为 #607D96。保留所有文字、节点位置、尺寸、连线两端和其他样式属性。",
+  "nodes": [
+    "创建订单",
+    "检查订单",
+    "完成订单",
+    "退回修改"
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "source": "创建订单",
+      "target": "检查订单"
+    },
+    {
+      "id": "R2",
+      "source": "检查订单",
+      "target": "完成订单",
+      "label": "通过"
+    },
+    {
+      "id": "R3",
+      "source": "检查订单",
+      "target": "退回修改",
+      "label": "退回"
+    }
+  ],
+  "edit": {
+    "kind": "palette",
+    "nodeStyle": {
+      "fillColor": "#E8EEF5",
+      "strokeColor": "#34516D"
+    },
+    "edgeStyle": {
+      "strokeColor": "#607D96"
+    }
+  },
+  "diagramRubric": "确认蓝灰色配色应用到目标节点和连线；业务步骤和分支语义保持原样。颜色和几何的精确变化以 Python 核对为准。"
+}

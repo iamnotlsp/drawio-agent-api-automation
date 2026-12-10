@@ -1,0 +1,31 @@
+<mxfile><diagram name="评测画布"><mxGraphModel grid="1" page="0"><root>
+  <mxCell id="0"/>
+  <mxCell id="1" parent="0"/>
+  <mxCell id="receive" parent="1" vertex="1" value="接收订单" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;">
+    <mxGeometry as="geometry" x="36" y="72" width="146" height="66"/>
+  </mxCell>
+  <mxCell id="check" parent="1" vertex="1" value="确认库存" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;">
+    <mxGeometry as="geometry" x="248" y="72" width="146" height="66"/>
+  </mxCell>
+  <mxCell id="ship" parent="1" vertex="1" value="发货" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;">
+    <mxGeometry as="geometry" x="650" y="72" width="146" height="66"/>
+  </mxCell>
+  <mxCell id="supply" parent="1" vertex="1" value="通知补货" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;">
+    <mxGeometry as="geometry" x="248" y="265" width="146" height="66"/>
+  </mxCell>
+  <mxCell id="notify" parent="1" vertex="1" value="通知客户" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9d5ff;strokeColor=#7c3aed;">
+    <mxGeometry as="geometry" x="650" y="265" width="146" height="66"/>
+  </mxCell>
+  <mxCell id="to_check" parent="1" edge="1" source="receive" target="check" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell id="to_ship" parent="1" edge="1" source="check" target="ship" value="库存充足" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell id="to_supply" parent="1" edge="1" source="check" target="supply" value="库存不足" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell id="to_notify" parent="1" edge="1" source="ship" target="notify" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+</root></mxGraphModel></diagram></mxfile>

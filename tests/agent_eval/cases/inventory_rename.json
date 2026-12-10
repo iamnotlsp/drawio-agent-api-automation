@@ -1,0 +1,38 @@
+{
+  "title": "局部修改：只改一个节点的文字",
+  "caseId": "inventory-rename-v1",
+  "mode": "canvas",
+  "asset": "inventory_canvas.drawio",
+  "prompt": "请在我当前已有的画布上只把「扣减库存」节点的文字改成「预留库存」，在原地修改。保持其余节点的文字、位置、颜色和所有连线完全不变。",
+  "nodes": [
+    "提交订单",
+    "检查库存",
+    "预留库存",
+    "提示缺货"
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "source": "提交订单",
+      "target": "检查库存"
+    },
+    {
+      "id": "R2",
+      "source": "检查库存",
+      "target": "预留库存",
+      "label": "有货"
+    },
+    {
+      "id": "R3",
+      "source": "检查库存",
+      "target": "提示缺货",
+      "label": "缺货"
+    }
+  ],
+  "edit": {
+    "kind": "rename",
+    "cellId": "deduct",
+    "label": "预留库存"
+  },
+  "diagramRubric": "只允许更改扣减库存的文字。预留库存仍为有货分支，缺货路径及其他元素保持原样。"
+}
