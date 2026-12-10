@@ -1,4 +1,5 @@
 import base64
+from dataclasses import dataclass, field
 import json
 import os
 from pathlib import Path
@@ -21,17 +22,25 @@ AGENT_MODEL = "qwen3.7-plus"
 TERMINAL_EVENTS = {"run_completed", "run_failed", "run_cancelled"}
 
 
+@dataclass(frozen=True)
+class JudgeSettings:
+    base_url: str
+    public_key: str = field(repr=False)
+    secret_key: str = field(repr=False)
+    dashscope_key: str = field(repr=False)
+    model: str
+
+
 @pytest.fixture
 def judge_settings():
     keys = ("LANGFUSE_BASE_URL", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "DASHSCOPE_API_KEY")
     missing = [key for key in keys if not os.getenv(key, "").strip()]
     if missing:
         pytest.skip("Agent 评测缺少环境变量：" + ", ".join(missing))
-    settings = {key: os.environ[key].strip() for key in keys}
-    settings["judge_model"] = os.getenv("AGENT_EVAL_JUDGE_MODEL", "qwen-plus").strip()
-    assert settings["judge_model"], "AGENT_EVAL_JUDGE_MODEL 不能为空"
-    assert settings["judge_model"] != AGENT_MODEL, "裁判模型应与被测 Agent 使用的模型不同"
-    return settings
+    model = os.getenv("AGENT_EVAL_JUDGE_MODEL", "qwen-plus").strip()
+    assert model, "AGENT_EVAL_JUDGE_MODEL 不能为空"
+    assert model != AGENT_MODEL, "裁判模型应与被测 Agent 使用的模型不同"
+    return JudgeSettings(*(os.environ[key].strip() for key in keys), model=model)
 
 
 def _unavailable(reason):
@@ -119,11 +128,11 @@ def test_diagram_eval(case, judge_settings, api_client, request, funded_user, re
     trace_url = None
     trace_ready = False
     saved, score_errors = [], {}
-    model = judge_settings["judge_model"]
+    model = judge_settings.model
     with requests.Session() as cloud, requests.Session() as judge_api:
-        cloud.auth = (judge_settings["LANGFUSE_PUBLIC_KEY"], judge_settings["LANGFUSE_SECRET_KEY"])
-        langfuse = Langfuse(cloud, judge_settings["LANGFUSE_BASE_URL"])
-        judge_api.headers["Authorization"] = f"Bearer {judge_settings['DASHSCOPE_API_KEY']}"
+        cloud.auth = (judge_settings.public_key, judge_settings.secret_key)
+        langfuse = Langfuse(cloud, judge_settings.base_url)
+        judge_api.headers["Authorization"] = f"Bearer {judge_settings.dashscope_key}"
         try:
             if not isinstance(trace_id, str) or not re.fullmatch(r"[0-9a-f]{32}", trace_id):
                 raise EvaluationUnavailable("SSE 未返回 traceId，请用 Agent 评测配置启动后端")

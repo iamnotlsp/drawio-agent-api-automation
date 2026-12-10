@@ -203,6 +203,7 @@ jobs:
           }
 
       - name: Run API regression and Agent evaluation, then generate Allure
+        id: test_report
         shell: powershell
         run: |
           chcp 65001 > $null
@@ -235,7 +236,7 @@ jobs:
           docker compose down -v --remove-orphans
 
       - name: Upload Allure results
-        if: always()
+        if: always() && steps.test_report.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: allure-results-${{ github.run_number }}
@@ -244,7 +245,7 @@ jobs:
           retention-days: 14
 
       - name: Upload Allure HTML report
-        if: always()
+        if: always() && steps.test_report.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: allure-report-${{ github.run_number }}
@@ -254,7 +255,7 @@ jobs:
 
       - name: Commit latest report
         id: publish_report
-        if: always() && github.ref == 'refs/heads/main'
+        if: always() && steps.test_report.outputs.ready == 'true' && github.ref == 'refs/heads/main'
         shell: powershell
         run: |
           if (-not (Test-Path -LiteralPath "docs\index.html")) {
