@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "agentId": "300002",
+    "userId": "pytest-sse-005490bf29f5474c8d5d070751a3d4b8",
+    "requestId": "pytest-e8b4d827585a4f78b1576a682447009d",
+    "conversationId": "pytest-conversation",
+    "message": "请绘制一个包含下单、支付重试、退款和异常通知的完整订单流程图。"
+  }
+}

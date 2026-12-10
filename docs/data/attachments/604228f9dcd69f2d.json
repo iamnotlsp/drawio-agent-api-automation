@@ -1,0 +1,128 @@
+{
+  "caseId": "appointment-sketch-v1",
+  "title": "上传手绘图重建预约流程",
+  "mode": "image",
+  "prompt": "请把上传的手绘预约流程图重建成可编辑的 draw.io 图。逐字保留框内节点文字、分支标签和箭头方向，尤其注意图片左边的回环箭头。不要补写原图中没有的步骤。",
+  "requestId": "pytest-b38dc9611a804ef9a5a2c705a5ae8d66",
+  "traceId": "3b0bbcfbb42847f11b23e52f2b75d634",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/3b0bbcfbb42847f11b23e52f2b75d634",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "选择时段",
+      "target": "检查时段"
+    },
+    {
+      "id": "R2",
+      "source": "检查时段",
+      "target": "创建预约",
+      "label": "可用"
+    },
+    {
+      "id": "R3",
+      "source": "检查时段",
+      "target": "提示重选",
+      "label": "不可用"
+    },
+    {
+      "id": "R4",
+      "source": "创建预约",
+      "target": "发送确认"
+    },
+    {
+      "id": "R5",
+      "source": "提示重选",
+      "target": "选择时段"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "选择时段",
+      "检查时段",
+      "创建预约",
+      "发送确认",
+      "提示重选"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "选择时段",
+        "target": "检查时段",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "检查时段",
+        "target": "创建预约",
+        "label": ""
+      },
+      {
+        "id": "E3",
+        "source": "检查时段",
+        "target": "提示重选",
+        "label": ""
+      },
+      {
+        "id": "E4",
+        "source": "提示重选",
+        "target": "选择时段",
+        "label": ""
+      },
+      {
+        "id": "E5",
+        "source": "创建预约",
+        "target": "发送确认",
+        "label": ""
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:45:46.913Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "fail",
+      "reason": "缺少连线：检查时段 → 可用 → 创建预约；缺少连线：检查时段 → 不可用 → 提示重选",
+      "evidence": [
+        "E1",
+        "R2",
+        "R3",
+        "E5",
+        "E4"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus，符合P1要求；已读取上传图片，符合P2要求。",
+      "evidence": [
+        "P1",
+        "P2",
+        "M1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "fail",
+      "reason": "分支标签缺失：R2要求'可用'标签，R3要求'不可用'标签，但E2和E3边均无label值",
+      "evidence": [
+        "R2",
+        "R3",
+        "E2",
+        "E3"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

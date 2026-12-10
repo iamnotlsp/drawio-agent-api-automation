@@ -1,0 +1,8 @@
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 timeout=(5, 20)s
+INFO     api_client:api_client.py:172 HTTP stream method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 status=200 elapsed_ms=3.57
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 status=409 elapsed_ms=10.34 body=
+INFO     api_client:api_client.py:124 HTTP request method=DELETE url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7 timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=DELETE url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7 status=409 elapsed_ms=6.20 body={"timestamp": "2026-12-10T12:44:59.318+00:00", "status": 409, "error": "Conflict", "path": "/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7"}
+INFO     api_client:api_client.py:124 HTTP request method=GET url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7 timeout=(5, 20)s
+INFO     api_client:api_client.py:172 HTTP stream method=GET url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7 status=200 elapsed_ms=3.22

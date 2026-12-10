@@ -1,0 +1,165 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "2f948cf6c7e0d9fc03726deecbcb871b"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "661955d3-dd14-4ebc-a966-9405bdafe60f",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 5,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 6,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": 4,
+          "summary": "生成 4 个节点、4 条连线"
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 7,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 13787,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "8",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 8,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "9",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 9,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": 1,
+          "summary": "校验通过"
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "10",
+      "data": {
+        "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+        "seq": 10,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"稿件审核流程图\"><mxGraphModel grid=\"1\" page=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n1\" parent=\"1\" vertex=\"1\" value=\"提交稿件\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"64\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n2\" parent=\"1\" vertex=\"1\" value=\"内容审核\" style=\"rhombus;fillColor=#fff2d5;strokeColor=#c89335;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"242\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n3\" parent=\"1\" vertex=\"1\" value=\"发布文章\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n4\" parent=\"1\" vertex=\"1\" value=\"修改稿件\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"e1\" parent=\"1\" edge=\"1\" source=\"n1\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e2\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n3\" value=\"通过\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e3\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n4\" value=\"退回\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e4\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;dashed=1;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell></root></mxGraphModel></diagram></mxfile>",
+          "sessionId": "661955d3-dd14-4ebc-a966-9405bdafe60f",
+          "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+          "durationMs": 13789,
+          "costCredits": 2,
+          "remainingCredits": 98,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

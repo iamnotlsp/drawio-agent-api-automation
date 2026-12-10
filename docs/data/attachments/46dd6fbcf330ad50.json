@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+    "userId": "pytest-sse-dbe67a8bb838402f998ef7356050b9d7",
+    "conversationId": "order-blue-palette-v1",
+    "message": "请只调整当前订单图的配色，统一成蓝灰色系。将全部节点的填充色设置为 #E8EEF5，全部节点的边框颜色设置为 #34516D，全部连线的颜色设置为 #607D96。保留所有文字、节点位置、尺寸、连线两端和其他样式属性。",
+    "canvasXml": "<mxfile><diagram name=\"评测画布\"><mxGraphModel grid=\"1\" page=\"0\"><root>\n  <mxCell id=\"0\"/>\n  <mxCell id=\"1\" parent=\"0\"/>\n  <mxCell id=\"create\" parent=\"1\" vertex=\"1\" value=\"创建订单\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;\">\n    <mxGeometry as=\"geometry\" x=\"150\" y=\"65\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"review\" parent=\"1\" vertex=\"1\" value=\"检查订单\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;\">\n    <mxGeometry as=\"geometry\" x=\"150\" y=\"190\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"complete\" parent=\"1\" vertex=\"1\" value=\"完成订单\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;\">\n    <mxGeometry as=\"geometry\" x=\"40\" y=\"350\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"revise\" parent=\"1\" vertex=\"1\" value=\"退回修改\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;\">\n    <mxGeometry as=\"geometry\" x=\"280\" y=\"350\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"review_order\" parent=\"1\" edge=\"1\" source=\"create\" target=\"review\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#0891b2;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"complete_order\" parent=\"1\" edge=\"1\" source=\"review\" target=\"complete\" value=\"通过\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#15803d;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"revise_order\" parent=\"1\" edge=\"1\" source=\"review\" target=\"revise\" value=\"退回\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#dc2626;dashed=1;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n</root></mxGraphModel></diagram></mxfile>\n",
+    "agentId": "300002"
+  }
+}

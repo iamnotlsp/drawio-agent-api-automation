@@ -1,0 +1,31 @@
+<mxfile><diagram name="评测画布"><mxGraphModel grid="1" page="0"><root>
+  <mxCell id="0"/>
+  <mxCell id="1" parent="0"/>
+  <mxCell id="receive" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;" value="接收订单" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="36" y="72"/>
+  </mxCell>
+  <mxCell id="check" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;" value="确认库存" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="248" y="72"/>
+  </mxCell>
+  <mxCell id="ship" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;" value="发货" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="650" y="72"/>
+  </mxCell>
+  <mxCell id="supply" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;" value="通知补货" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="248" y="265"/>
+  </mxCell>
+  <mxCell id="notify" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9d5ff;strokeColor=#7c3aed;" value="通知客户" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="650" y="265"/>
+  </mxCell>
+  <mxCell edge="1" id="to_check" parent="1" source="receive" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="check" value="">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="to_ship" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="n-b1187c87-7bb2-4bd5-ace4-c4b2d5b54af5" value="库存充足">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="to_supply" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="supply" value="库存不足">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="to_notify" parent="1" source="ship" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="notify" value="">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+<mxCell id="n-b1187c87-7bb2-4bd5-ace4-c4b2d5b54af5" parent="1" style="rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;" value="打印面单" vertex="1"><mxGeometry as="geometry" height="72" width="168" x="438" y="69"/></mxCell><mxCell edge="1" id="e-0c012147-7931-48de-bd27-54ad3a881c3f" parent="1" source="n-b1187c87-7bb2-4bd5-ace4-c4b2d5b54af5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="ship"><mxGeometry as="geometry" relative="1"/></mxCell></root></mxGraphModel></diagram></mxfile>

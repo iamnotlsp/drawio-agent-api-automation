@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-f3b07942629a412780ca0ff003b4296b",
+    "userId": "pytest-sse-87ec633aca914708867aa778a7d2e010",
+    "conversationId": "shipping-insert-v1",
+    "message": "请在当前已有的发货图中，只在「确认库存 → 发货」这条连线上插入一个节点，文字为「打印面单」。保留原来的「库存充足」分支含义和其他所有节点的位置、分支及连线。",
+    "canvasXml": "<mxfile><diagram name=\"评测画布\"><mxGraphModel grid=\"1\" page=\"0\"><root>\n  <mxCell id=\"0\"/>\n  <mxCell id=\"1\" parent=\"0\"/>\n  <mxCell id=\"receive\" parent=\"1\" vertex=\"1\" value=\"接收订单\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;\">\n    <mxGeometry as=\"geometry\" x=\"36\" y=\"72\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"check\" parent=\"1\" vertex=\"1\" value=\"确认库存\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;\">\n    <mxGeometry as=\"geometry\" x=\"248\" y=\"72\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"ship\" parent=\"1\" vertex=\"1\" value=\"发货\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;\">\n    <mxGeometry as=\"geometry\" x=\"650\" y=\"72\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"supply\" parent=\"1\" vertex=\"1\" value=\"通知补货\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;\">\n    <mxGeometry as=\"geometry\" x=\"248\" y=\"265\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"notify\" parent=\"1\" vertex=\"1\" value=\"通知客户\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e9d5ff;strokeColor=#7c3aed;\">\n    <mxGeometry as=\"geometry\" x=\"650\" y=\"265\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"to_check\" parent=\"1\" edge=\"1\" source=\"receive\" target=\"check\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"to_ship\" parent=\"1\" edge=\"1\" source=\"check\" target=\"ship\" value=\"库存充足\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"to_supply\" parent=\"1\" edge=\"1\" source=\"check\" target=\"supply\" value=\"库存不足\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"to_notify\" parent=\"1\" edge=\"1\" source=\"ship\" target=\"notify\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n</root></mxGraphModel></diagram></mxfile>\n",
+    "agentId": "300002"
+  }
+}

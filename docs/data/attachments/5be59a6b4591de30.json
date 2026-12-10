@@ -1,0 +1,97 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "72543e707683c38ad18771bd4ba2ef45"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "47437711-c19e-496c-979b-3595be90797b",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 5,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 3237,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-a0726b813229463688f731552d51edec",
+        "seq": 6,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "OK",
+          "sessionId": "47437711-c19e-496c-979b-3595be90797b",
+          "requestId": "pytest-a0726b813229463688f731552d51edec",
+          "durationMs": 3270,
+          "costCredits": 1,
+          "remainingCredits": 99,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

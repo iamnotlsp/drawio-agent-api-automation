@@ -1,0 +1,165 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "a11387e4ebb34848eb7c5eda1577e7dd"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "39aedf44-c6ff-4341-8547-2ee25d2f379d",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 5,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 6,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": 3,
+          "summary": "生成 6 个节点、6 条连线"
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 7,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 10541,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "8",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 8,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "9",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 9,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": 1,
+          "summary": "校验通过"
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "10",
+      "data": {
+        "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+        "seq": 10,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"支付流程图\"><mxGraphModel grid=\"1\" page=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n1\" parent=\"1\" vertex=\"1\" value=\"提交支付\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"64\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n2\" parent=\"1\" vertex=\"1\" value=\"支付结果\" style=\"rhombus;fillColor=#fff2d5;strokeColor=#c89335;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"242\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n3\" parent=\"1\" vertex=\"1\" value=\"确认订单\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n4\" parent=\"1\" vertex=\"1\" value=\"判断可重试\" style=\"rhombus;fillColor=#fff2d5;strokeColor=#c89335;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n5\" parent=\"1\" vertex=\"1\" value=\"重新支付\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"598\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n6\" parent=\"1\" vertex=\"1\" value=\"关闭订单\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"598\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"e1\" parent=\"1\" edge=\"1\" source=\"n1\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e2\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n3\" value=\"成功\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e3\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n4\" value=\"失败\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e4\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n5\" value=\"可重试\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e5\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n6\" value=\"不可重试\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e6\" parent=\"1\" edge=\"1\" source=\"n5\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;\"><mxGeometry as=\"geometry\" relative=\"1\"><Array as=\"points\"><mxPoint x=\"148\" y=\"698\"/><mxPoint x=\"534\" y=\"698\"/><mxPoint x=\"534\" y=\"214\"/><mxPoint x=\"271\" y=\"214\"/></Array></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>",
+          "sessionId": "39aedf44-c6ff-4341-8547-2ee25d2f379d",
+          "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+          "durationMs": 10543,
+          "costCredits": 2,
+          "remainingCredits": 98,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

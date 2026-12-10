@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: pass | 模型为qwen3.7-plus（符合P1），且render_drawio_graph调用成功（符合P2）
+diagram_quality: pass | 缺货路径（E3）只连接至「提示缺货」，未连接至「扣减库存」，符合缺货路径最终不得扣减库存的要求。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/1a87be3517407a2a08b51185725dea13

@@ -1,0 +1,18 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 3.82,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-sse-e4f7839520b94e579666e51382601e48",
+      "availableCredits": 97.0,
+      "frozenCredits": 0.0,
+      "totalGrantedCredits": 100.0,
+      "totalUsedCredits": 3.0,
+      "status": "NORMAL",
+      "createTime": "2026-12-10T20:45:02",
+      "updateTime": "2026-12-10T20:45:37"
+    }
+  }
+}

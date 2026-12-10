@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: pass | 模型为qwen3.7-plus，符合P1要求；render_drawio_graph调用成功，符合P2要求。
+diagram_quality: pass | 所有要求的边均存在且标签正确：失败路径经判断可重试（R3/E3），不可重试关闭订单（R5/E5），重新支付返回支付结果（R6/E6），成功才确认订单（R2/E2）。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/a11387e4ebb34848eb7c5eda1577e7dd

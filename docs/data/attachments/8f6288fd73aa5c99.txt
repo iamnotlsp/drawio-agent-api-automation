@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: pass | 模型为qwen3.7-plus，符合P1要求；render_drawio_graph调用成功，符合P2要求。
+diagram_quality: pass | 退回后通过边E4从修改稿件回到内容审核，形成返工回环，未绕过审核直接发布。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/2f948cf6c7e0d9fc03726deecbcb871b

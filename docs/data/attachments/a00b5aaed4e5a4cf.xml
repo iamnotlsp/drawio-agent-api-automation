@@ -1,0 +1,25 @@
+<mxfile><diagram name="评测画布"><mxGraphModel grid="1" page="0"><root>
+  <mxCell id="0"/>
+  <mxCell id="1" parent="0"/>
+  <mxCell id="submit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;" value="提交订单" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="95" y="55"/>
+  </mxCell>
+  <mxCell id="check" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;" value="检查库存" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="95" y="180"/>
+  </mxCell>
+  <mxCell id="deduct" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;" value="预留库存" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="20" y="350"/>
+  </mxCell>
+  <mxCell id="shortage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;" value="提示缺货" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="245" y="350"/>
+  </mxCell>
+  <mxCell edge="1" id="e_start" parent="1" source="submit" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="check" value="">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="e_stock" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="deduct" value="有货">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="e_short" parent="1" source="check" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;" target="shortage" value="缺货">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+</root></mxGraphModel></diagram></mxfile>

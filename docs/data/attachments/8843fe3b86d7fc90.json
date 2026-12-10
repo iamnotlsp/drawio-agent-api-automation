@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-4aa05843bdc9487ca3e543cea93e8a14",
+    "userId": "pytest-sse-a283d100fb994e7fa9e210c6d5987991",
+    "conversationId": "onboarding-sequence-v1",
+    "message": "请画一张可编辑的 draw.io 新员工入职流程图，只画以下步骤，节点名称保持原样：提交资料 → 核验身份 → 开通账号 → 发放入职指引。箭头从前一步指向后一步。",
+    "agentId": "300002"
+  }
+}

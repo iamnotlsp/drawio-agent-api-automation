@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+    "userId": "pytest-sse-0f81674aa7f145fba0970a609abfbdf6",
+    "conversationId": "payment-retry-limit-v1",
+    "message": "请画一张可编辑的 draw.io 支付流程图。节点严格命名为「提交支付」「支付结果」「确认订单」「判断可重试」「重新支付」「关闭订单」。提交支付进入支付结果；「成功」到确认订单，「失败」到判断可重试；「可重试」到重新支付，「不可重试」到关闭订单；重新支付回到支付结果。请用引号里的文字标记分支。",
+    "agentId": "300002"
+  }
+}

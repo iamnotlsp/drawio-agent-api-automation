@@ -1,0 +1,122 @@
+{
+  "caseId": "article-review-loop-v1",
+  "title": "稿件审核与返工",
+  "mode": "text",
+  "prompt": "请画一张可编辑的 draw.io 稿件审核流程图，节点严格命名为「提交稿件」「内容审核」「发布文章」「修改稿件」。提交稿件后进入内容审核；通过连向发布文章，边标「通过」；退回连向修改稿件，边标「退回」；修改稿件后回到内容审核。",
+  "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+  "traceId": "2f948cf6c7e0d9fc03726deecbcb871b",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/2f948cf6c7e0d9fc03726deecbcb871b",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "提交稿件",
+      "target": "内容审核"
+    },
+    {
+      "id": "R2",
+      "source": "内容审核",
+      "target": "发布文章",
+      "label": "通过"
+    },
+    {
+      "id": "R3",
+      "source": "内容审核",
+      "target": "修改稿件",
+      "label": "退回"
+    },
+    {
+      "id": "R4",
+      "source": "修改稿件",
+      "target": "内容审核"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "提交稿件",
+      "内容审核",
+      "发布文章",
+      "修改稿件"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "提交稿件",
+        "target": "内容审核",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "内容审核",
+        "target": "发布文章",
+        "label": "通过"
+      },
+      {
+        "id": "E3",
+        "source": "内容审核",
+        "target": "修改稿件",
+        "label": "退回"
+      },
+      {
+        "id": "E4",
+        "source": "修改稿件",
+        "target": "内容审核",
+        "label": ""
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:46:28.118Z"
+    },
+    {
+      "id": "T1",
+      "kind": "tool",
+      "tool": "render_drawio_graph",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:46:41.898Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus，符合P1要求；render_drawio_graph调用成功，符合P2要求。",
+      "evidence": [
+        "M1",
+        "T1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "退回后通过边E4从修改稿件回到内容审核，形成返工回环，未绕过审核直接发布。",
+      "evidence": [
+        "R3",
+        "R4",
+        "E3",
+        "E4"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

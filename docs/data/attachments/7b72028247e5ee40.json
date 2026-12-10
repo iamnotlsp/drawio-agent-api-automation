@@ -1,0 +1,14 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 7.52,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-pay-duplicate-fb0762af",
+      "teamId": "09185978",
+      "activityId": 100124,
+      "outTradeNo": "393014737804"
+    }
+  }
+}

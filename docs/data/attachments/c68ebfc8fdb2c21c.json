@@ -1,0 +1,152 @@
+{
+  "caseId": "payment-retry-limit-v1",
+  "title": "支付失败重试",
+  "mode": "text",
+  "prompt": "请画一张可编辑的 draw.io 支付流程图。节点严格命名为「提交支付」「支付结果」「确认订单」「判断可重试」「重新支付」「关闭订单」。提交支付进入支付结果；「成功」到确认订单，「失败」到判断可重试；「可重试」到重新支付，「不可重试」到关闭订单；重新支付回到支付结果。请用引号里的文字标记分支。",
+  "requestId": "pytest-d84791d2258e4adf9c8d70c26c1b6e9e",
+  "traceId": "a11387e4ebb34848eb7c5eda1577e7dd",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/a11387e4ebb34848eb7c5eda1577e7dd",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "提交支付",
+      "target": "支付结果"
+    },
+    {
+      "id": "R2",
+      "source": "支付结果",
+      "target": "确认订单",
+      "label": "成功"
+    },
+    {
+      "id": "R3",
+      "source": "支付结果",
+      "target": "判断可重试",
+      "label": "失败"
+    },
+    {
+      "id": "R4",
+      "source": "判断可重试",
+      "target": "重新支付",
+      "label": "可重试"
+    },
+    {
+      "id": "R5",
+      "source": "判断可重试",
+      "target": "关闭订单",
+      "label": "不可重试"
+    },
+    {
+      "id": "R6",
+      "source": "重新支付",
+      "target": "支付结果"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "提交支付",
+      "支付结果",
+      "确认订单",
+      "判断可重试",
+      "重新支付",
+      "关闭订单"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "提交支付",
+        "target": "支付结果",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "支付结果",
+        "target": "确认订单",
+        "label": "成功"
+      },
+      {
+        "id": "E3",
+        "source": "支付结果",
+        "target": "判断可重试",
+        "label": "失败"
+      },
+      {
+        "id": "E4",
+        "source": "判断可重试",
+        "target": "重新支付",
+        "label": "可重试"
+      },
+      {
+        "id": "E5",
+        "source": "判断可重试",
+        "target": "关闭订单",
+        "label": "不可重试"
+      },
+      {
+        "id": "E6",
+        "source": "重新支付",
+        "target": "支付结果",
+        "label": ""
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:48:50.537Z"
+    },
+    {
+      "id": "T1",
+      "kind": "tool",
+      "tool": "render_drawio_graph",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:49:01.074Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus，符合P1要求；render_drawio_graph调用成功，符合P2要求。",
+      "evidence": [
+        "M1",
+        "T1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "所有要求的边均存在且标签正确：失败路径经判断可重试（R3/E3），不可重试关闭订单（R5/E5），重新支付返回支付结果（R6/E6），成功才确认订单（R2/E2）。",
+      "evidence": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

@@ -1,0 +1,73 @@
+{
+  "caseId": "ticket-screenshot-v1",
+  "title": "上传截图重建客服工单图",
+  "mode": "image",
+  "prompt": "请把上传的客服工单分派截图重建成一张可编辑的 draw.io 图。逐字保留框内节点文字、箭头方向和分支标签，不要补写原图中没有的步骤。",
+  "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+  "traceId": "0426f84c65fd607b5b9de97dcb643841",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/0426f84c65fd607b5b9de97dcb643841",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "接收工单",
+      "target": "识别工单类别"
+    },
+    {
+      "id": "R2",
+      "source": "识别工单类别",
+      "target": "分派财务组",
+      "label": "账单"
+    },
+    {
+      "id": "R3",
+      "source": "识别工单类别",
+      "target": "分派技术组",
+      "label": "技术"
+    },
+    {
+      "id": "R4",
+      "source": "识别工单类别",
+      "target": "分派客服组",
+      "label": "其他"
+    }
+  ],
+  "graph": null,
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:49:42.432Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "fail",
+      "reason": "评测需要一页未压缩的 draw.io 画布",
+      "evidence": []
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus，符合P1要求；已读取上传图片，符合P2要求。",
+      "evidence": [
+        "P1",
+        "P2",
+        "M1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "unavailable",
+      "reason": "没有可解析的图，无法判断业务流程",
+      "evidence": []
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

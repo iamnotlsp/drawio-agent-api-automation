@@ -1,0 +1,97 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "97a2e4d64585dc628efb3c0f027960f2"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "8d5938a7-5bfb-4e67-9315-5e84dbee0e62",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 5,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 2285,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+        "seq": 6,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "OK",
+          "sessionId": "8d5938a7-5bfb-4e67-9315-5e84dbee0e62",
+          "requestId": "pytest-190aa3f809744736a2fac981c0346e7f-b-recover",
+          "durationMs": 2287,
+          "costCredits": 1,
+          "remainingCredits": 97,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

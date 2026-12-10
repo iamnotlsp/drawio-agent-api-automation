@@ -1,0 +1,199 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "3b484bc23f01c8587006e2c2382e9599"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "d8624159-5dbb-422a-9801-02c640e6107e",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 5,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "edit_drawio_styles",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 6,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "edit_drawio_styles",
+          "durationMs": 2,
+          "summary": "读取了当前画布的元素"
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 7,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-3",
+          "parentStepId": "step-1",
+          "name": "edit_drawio_styles",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "8",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 8,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-3",
+          "parentStepId": "step-1",
+          "name": "edit_drawio_styles",
+          "durationMs": 3,
+          "summary": "更新了 7 个元素的样式"
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "9",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 9,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 10356,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "10",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 10,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-4",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "11",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 11,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-4",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": 1,
+          "summary": "校验通过"
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "12",
+      "data": {
+        "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+        "seq": 12,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"评测画布\"><mxGraphModel grid=\"1\" page=\"0\"><root>\n  <mxCell id=\"0\"/>\n  <mxCell id=\"1\" parent=\"0\"/>\n  <mxCell id=\"create\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;\" value=\"创建订单\" vertex=\"1\">\n    <mxGeometry as=\"geometry\" height=\"66\" width=\"146\" x=\"150\" y=\"65\"/>\n  </mxCell>\n  <mxCell id=\"review\" parent=\"1\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;\" value=\"检查订单\" vertex=\"1\">\n    <mxGeometry as=\"geometry\" height=\"66\" width=\"146\" x=\"150\" y=\"190\"/>\n  </mxCell>\n  <mxCell id=\"complete\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;\" value=\"完成订单\" vertex=\"1\">\n    <mxGeometry as=\"geometry\" height=\"66\" width=\"146\" x=\"40\" y=\"350\"/>\n  </mxCell>\n  <mxCell id=\"revise\" parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;\" value=\"退回修改\" vertex=\"1\">\n    <mxGeometry as=\"geometry\" height=\"66\" width=\"146\" x=\"280\" y=\"350\"/>\n  </mxCell>\n  <mxCell edge=\"1\" id=\"review_order\" parent=\"1\" source=\"create\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#607d96;\" target=\"review\" value=\"\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell edge=\"1\" id=\"complete_order\" parent=\"1\" source=\"review\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#607d96;\" target=\"complete\" value=\"通过\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell edge=\"1\" id=\"revise_order\" parent=\"1\" source=\"review\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;dashed=1;strokeColor=#607d96;\" target=\"revise\" value=\"退回\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n</root></mxGraphModel></diagram></mxfile>",
+          "sessionId": "d8624159-5dbb-422a-9801-02c640e6107e",
+          "requestId": "pytest-c8183bf01fd6467ab2efc1356a705eee",
+          "durationMs": 10357,
+          "costCredits": 2,
+          "remainingCredits": 98,
+          "canvasPatched": true
+        }
+      }
+    }
+  ]
+}

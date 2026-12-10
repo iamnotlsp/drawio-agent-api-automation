@@ -1,0 +1,10 @@
+{
+  "statusCode": 409,
+  "elapsedMilliseconds": 6.2,
+  "body": {
+    "timestamp": "2026-12-10T12:44:59.318+00:00",
+    "status": 409,
+    "error": "Conflict",
+    "path": "/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7"
+  }
+}

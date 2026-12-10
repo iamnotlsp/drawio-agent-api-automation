@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: pass | 模型为qwen3.7-plus（M1），且render_drawio_graph调用成功（T1），满足P1和P2要求。
+diagram_quality: pass | 流程顺序符合要求：核验身份在开通账号之前，入职指引最后发放，且无跳过核验的路径。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/1e11074cf735fb30dcc7acee54818158

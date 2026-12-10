@@ -1,0 +1,14 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 6.96,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-owner-a622d940",
+      "teamId": "10821426",
+      "outTradeNo": "476511530914",
+      "canceled": true
+    }
+  }
+}

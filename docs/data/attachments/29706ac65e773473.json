@@ -1,0 +1,115 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "0426f84c65fd607b5b9de97dcb643841"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 4,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": 0,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 5,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 6,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": 28106,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+        "seq": 7,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"客服工单分派流程\" id=\"ticket-dispatch-flow\">&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;mxCell id=\"2\" value=\"接收工单\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"340\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"3\" value=\"识别工单类别\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"340\" y=\"140\" width=\"120\" height=\"80\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"4\" value=\"分派财务组\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"60\" y=\"300\" width=\"120\" height=\"60\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"5\" value=\"分派技术组\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"340\" y=\"300\" width=\"120\" height=\"60\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"6\" value=\"分派客服组\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"620\" y=\"300\" width=\"120\" height=\"60\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"7\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;\" edge=\"1\" source=\"2\" target=\"3\" parent=\"1\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"8\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;\" edge=\"1\" source=\"3\" target=\"4\" parent=\"1\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"9\" value=\"账单\" style=\"text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"240\" y=\"150\" width=\"40\" height=\"20\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"10\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;\" edge=\"1\" source=\"3\" target=\"5\" parent=\"1\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"11\" value=\"技术\" style=\"text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"420\" y=\"230\" width=\"40\" height=\"20\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"12\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;\" edge=\"1\" source=\"3\" target=\"6\" parent=\"1\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;mxCell id=\"13\" value=\"其他\" style=\"text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;\" vertex=\"1\" parent=\"1\"&gt;&lt;mxGeometry x=\"520\" y=\"150\" width=\"40\" height=\"20\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;</diagram></mxfile>",
+          "sessionId": "cf7fc204-e7e4-451e-a3e7-d6314a0cf4f3",
+          "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+          "durationMs": 28109,
+          "costCredits": 3,
+          "remainingCredits": 97,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

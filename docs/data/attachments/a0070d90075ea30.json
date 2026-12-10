@@ -1,0 +1,16 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-16991ea03d874f7a8e9a5ae671d32d6d",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    }
+  ]
+}

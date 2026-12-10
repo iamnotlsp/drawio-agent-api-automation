@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/analyze_diagram_image_stream",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-b38dc9611a804ef9a5a2c705a5ae8d66",
+    "userId": "pytest-sse-3737259479804a3e975c7b1f2ae3734d",
+    "conversationId": "appointment-sketch-v1",
+    "message": "请把上传的手绘预约流程图重建成可编辑的 draw.io 图。逐字保留框内节点文字、分支标签和箭头方向，尤其注意图片左边的回环箭头。不要补写原图中没有的步骤。",
+    "imageDataUrl": "***",
+    "agentId": "300001"
+  }
+}

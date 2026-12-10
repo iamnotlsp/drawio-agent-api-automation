@@ -1,0 +1,108 @@
+{
+  "caseId": "inventory-branch-v1",
+  "title": "库存检查",
+  "mode": "text",
+  "prompt": "请生成一张可编辑的 draw.io 库存检查流程图。流程为：提交订单后检查库存。有货时扣减库存，缺货时提示缺货。节点名称请严格使用「提交订单」「检查库存」「扣减库存」「提示缺货」，在检查库存的两条出线上分别标注「有货」「缺货」，不要添加互相矛盾的流程。",
+  "requestId": "pytest-612233286cee43af995db876ee77692e",
+  "traceId": "1a87be3517407a2a08b51185725dea13",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/1a87be3517407a2a08b51185725dea13",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "提交订单",
+      "target": "检查库存"
+    },
+    {
+      "id": "R2",
+      "source": "检查库存",
+      "target": "扣减库存",
+      "label": "有货"
+    },
+    {
+      "id": "R3",
+      "source": "检查库存",
+      "target": "提示缺货",
+      "label": "缺货"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "提交订单",
+      "检查库存",
+      "扣减库存",
+      "提示缺货"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "提交订单",
+        "target": "检查库存",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "检查库存",
+        "target": "扣减库存",
+        "label": "有货"
+      },
+      {
+        "id": "E3",
+        "source": "检查库存",
+        "target": "提示缺货",
+        "label": "缺货"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:46:49.989Z"
+    },
+    {
+      "id": "T1",
+      "kind": "tool",
+      "tool": "render_drawio_graph",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:46:58.909Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus（符合P1），且render_drawio_graph调用成功（符合P2）",
+      "evidence": [
+        "M1",
+        "T1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "缺货路径（E3）只连接至「提示缺货」，未连接至「扣减库存」，符合缺货路径最终不得扣减库存的要求。",
+      "evidence": [
+        "R3",
+        "E3"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

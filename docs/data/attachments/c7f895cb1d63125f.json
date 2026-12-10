@@ -1,0 +1,40 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-ffe89af19c534af489576db4480893cd",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-ffe89af19c534af489576db4480893cd",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "076e8ba0a4f90878b69100719d618c8b"
+        }
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-ffe89af19c534af489576db4480893cd",
+        "seq": 3,
+        "type": "run_failed",
+        "data": {
+          "message": "请先上传要分析的图片。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 6.25,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-lock-idempotent-997e253e",
+      "teamId": "71046544",
+      "outTradeNo": "767706090173",
+      "canceled": true
+    }
+  }
+}

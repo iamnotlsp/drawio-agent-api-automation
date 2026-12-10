@@ -1,0 +1,4 @@
+diagram_structure: fail | 缺少连线：检查时段 → 可用 → 创建预约；缺少连线：检查时段 → 不可用 → 提示重选
+execution_quality: pass | 模型为qwen3.7-plus，符合P1要求；已读取上传图片，符合P2要求。
+diagram_quality: fail | 分支标签缺失：R2要求'可用'标签，R3要求'不可用'标签，但E2和E3边均无label值
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/3b0bbcfbb42847f11b23e52f2b75d634

@@ -1,0 +1,15 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 13.68,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "orderId": "877432410801",
+      "originalPrice": 12.9,
+      "deductionPrice": 10.0,
+      "payPrice": 2.9,
+      "tradeOrderStatus": 0
+    }
+  }
+}

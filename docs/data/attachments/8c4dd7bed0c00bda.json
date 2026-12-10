@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/credit/purchase_credit_order",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": {
+    "userId": "pytest-sse-a283d100fb994e7fa9e210c6d5987991",
+    "orderId": "949989618580",
+    "outTradeNo": "644647513967",
+    "goodsId": "9890002",
+    "goodsName": "Draw.io Agent 对话额度包 - 套餐1 100点",
+    "credits": 100,
+    "payPrice": 12.9,
+    "paidTime": "2026-12-10T20:47:27.566"
+  }
+}

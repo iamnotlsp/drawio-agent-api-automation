@@ -1,0 +1,4 @@
+diagram_structure: fail | 评测需要一页未压缩的 draw.io 画布
+execution_quality: pass | 模型为qwen3.7-plus，符合P1要求；已读取上传图片，符合P2要求。
+diagram_quality: unavailable | 没有可解析的图，无法判断业务流程
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/0426f84c65fd607b5b9de97dcb643841

@@ -1,0 +1,157 @@
+{
+  "caseId": "shipping-insert-v1",
+  "title": "局部修改：在指定连线上插入一步",
+  "mode": "canvas",
+  "prompt": "请在当前已有的发货图中，只在「确认库存 → 发货」这条连线上插入一个节点，文字为「打印面单」。保留原来的「库存充足」分支含义和其他所有节点的位置、分支及连线。",
+  "requestId": "pytest-f3b07942629a412780ca0ff003b4296b",
+  "traceId": "f2e4f002141462dce06b97fc31d34718",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/f2e4f002141462dce06b97fc31d34718",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "接收订单",
+      "target": "确认库存"
+    },
+    {
+      "id": "R2",
+      "source": "确认库存",
+      "target": "打印面单",
+      "label": "库存充足"
+    },
+    {
+      "id": "R3",
+      "source": "打印面单",
+      "target": "发货"
+    },
+    {
+      "id": "R4",
+      "source": "确认库存",
+      "target": "通知补货",
+      "label": "库存不足"
+    },
+    {
+      "id": "R5",
+      "source": "发货",
+      "target": "通知客户"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "接收订单",
+      "确认库存",
+      "发货",
+      "通知补货",
+      "通知客户",
+      "打印面单"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "接收订单",
+        "target": "确认库存",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "确认库存",
+        "target": "打印面单",
+        "label": "库存充足"
+      },
+      {
+        "id": "E3",
+        "source": "确认库存",
+        "target": "通知补货",
+        "label": "库存不足"
+      },
+      {
+        "id": "E4",
+        "source": "发货",
+        "target": "通知客户",
+        "label": ""
+      },
+      {
+        "id": "E5",
+        "source": "打印面单",
+        "target": "发货",
+        "label": ""
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:49:15.013Z"
+    },
+    {
+      "id": "T2",
+      "kind": "tool",
+      "tool": "edit_drawio_structure",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:49:18.356Z"
+    },
+    {
+      "id": "T1",
+      "kind": "tool",
+      "tool": "edit_drawio_structure",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:49:23.550Z"
+    }
+  ],
+  "canvasVerification": {
+    "id": "C1",
+    "requestedEdit": {
+      "kind": "insert",
+      "cellId": "to_ship",
+      "label": "打印面单"
+    },
+    "violations": []
+  },
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配；原画布保留项检查通过",
+      "evidence": [
+        "E1",
+        "E2",
+        "E5",
+        "E3",
+        "E4",
+        "C1"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus，符合P1要求；两次调用edit_drawio_structure均返回succeeded，满足P2中‘成功调用’的要求。",
+      "evidence": [
+        "P1",
+        "P2",
+        "M1",
+        "T2",
+        "T1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "打印面单节点位于库存充足路径上（R2），且在发货前执行（R3），确认库存不再直连发货（E2被移除），库存不足分支仍连通知补货（R4）",
+      "evidence": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

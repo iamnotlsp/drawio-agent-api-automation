@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-b61673734c1146b19ee64f3ef9c07de7",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": {
+    "userId": "pytest-no-credit-515b3a68",
+    "after": 1
+  },
+  "json": null
+}

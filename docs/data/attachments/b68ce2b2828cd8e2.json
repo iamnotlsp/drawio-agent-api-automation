@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-2ace9cb9905440c58df19c46e2bb11b0",
+    "userId": "pytest-sse-74a3190b528a435aa4f0c0540b8b74f8",
+    "conversationId": "article-review-loop-v1",
+    "message": "请画一张可编辑的 draw.io 稿件审核流程图，节点严格命名为「提交稿件」「内容审核」「发布文章」「修改稿件」。提交稿件后进入内容审核；通过连向发布文章，边标「通过」；退回连向修改稿件，边标「退回」；修改稿件后回到内容审核。",
+    "agentId": "300002"
+  }
+}

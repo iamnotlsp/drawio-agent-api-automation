@@ -1,0 +1,165 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "0e70e9c90677db8ac48bab31db65e90d"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 4,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "9e97c10f-7ed2-421a-8f76-24b3943f678d",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 5,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 6,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-2",
+          "parentStepId": "step-1",
+          "name": "render_drawio_graph",
+          "durationMs": 2,
+          "summary": "生成 6 个节点、6 条连线"
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 7,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 12993,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "8",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 8,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "9",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 9,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-3",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": 1,
+          "summary": "校验通过"
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "10",
+      "data": {
+        "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+        "seq": 10,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"发布准备流程图\"><mxGraphModel grid=\"1\" page=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n1\" parent=\"1\" vertex=\"1\" value=\"提交代码\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"64\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n2\" parent=\"1\" vertex=\"1\" value=\"构建镜像\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"242\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n3\" parent=\"1\" vertex=\"1\" value=\"运行测试\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"242\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n4\" parent=\"1\" vertex=\"1\" value=\"汇总结果\" style=\"rhombus;fillColor=#fff2d5;strokeColor=#c89335;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n5\" parent=\"1\" vertex=\"1\" value=\"允许发布\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"598\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n6\" parent=\"1\" vertex=\"1\" value=\"停止发布\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"598\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"e1\" parent=\"1\" edge=\"1\" source=\"n1\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e2\" parent=\"1\" edge=\"1\" source=\"n1\" target=\"n3\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e3\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n4\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e4\" parent=\"1\" edge=\"1\" source=\"n3\" target=\"n4\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e5\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n5\" value=\"全部通过\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e6\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n6\" value=\"有失败\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell></root></mxGraphModel></diagram></mxfile>",
+          "sessionId": "9e97c10f-7ed2-421a-8f76-24b3943f678d",
+          "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+          "durationMs": 12996,
+          "costCredits": 2,
+          "remainingCredits": 98,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

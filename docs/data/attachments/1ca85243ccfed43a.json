@@ -1,0 +1,149 @@
+{
+  "caseId": "parallel-build-checks-v1",
+  "title": "并行构建与发布检查",
+  "mode": "text",
+  "prompt": "请画一张可编辑的 draw.io 发布准备流程图。节点名称保持为「提交代码」「构建镜像」「运行测试」「汇总结果」「允许发布」「停止发布」。提交代码同时启动构建镜像和运行测试，两条线都连接到汇总结果，表示必须等待两项完成；「全部通过」连到允许发布，「有失败」连到停止发布。请标明分支。",
+  "requestId": "pytest-0c53f180eed243acabaa3c3ef5151ec3",
+  "traceId": "0e70e9c90677db8ac48bab31db65e90d",
+  "traceUrl": "https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/0e70e9c90677db8ac48bab31db65e90d",
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "提交代码",
+      "target": "构建镜像"
+    },
+    {
+      "id": "R2",
+      "source": "提交代码",
+      "target": "运行测试"
+    },
+    {
+      "id": "R3",
+      "source": "构建镜像",
+      "target": "汇总结果"
+    },
+    {
+      "id": "R4",
+      "source": "运行测试",
+      "target": "汇总结果"
+    },
+    {
+      "id": "R5",
+      "source": "汇总结果",
+      "target": "允许发布",
+      "label": "全部通过"
+    },
+    {
+      "id": "R6",
+      "source": "汇总结果",
+      "target": "停止发布",
+      "label": "有失败"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "提交代码",
+      "构建镜像",
+      "运行测试",
+      "汇总结果",
+      "允许发布",
+      "停止发布"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "提交代码",
+        "target": "构建镜像",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "提交代码",
+        "target": "运行测试",
+        "label": ""
+      },
+      {
+        "id": "E3",
+        "source": "构建镜像",
+        "target": "汇总结果",
+        "label": ""
+      },
+      {
+        "id": "E4",
+        "source": "运行测试",
+        "target": "汇总结果",
+        "label": ""
+      },
+      {
+        "id": "E5",
+        "source": "汇总结果",
+        "target": "允许发布",
+        "label": "全部通过"
+      },
+      {
+        "id": "E6",
+        "source": "汇总结果",
+        "target": "停止发布",
+        "label": "有失败"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "M1",
+      "kind": "model",
+      "model": "qwen3.7-plus",
+      "level": "DEFAULT",
+      "startTime": "2026-12-10T12:48:19.591Z"
+    },
+    {
+      "id": "T1",
+      "kind": "tool",
+      "tool": "render_drawio_graph",
+      "result": "succeeded",
+      "detail": "工具确认结果有效",
+      "startTime": "2026-12-10T12:48:32.580Z"
+    }
+  ],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    "execution_quality": {
+      "status": "pass",
+      "reason": "模型为qwen3.7-plus（M1），且render_drawio_graph调用成功（T1），满足P1和P2要求。",
+      "evidence": [
+        "M1",
+        "T1"
+      ]
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "构建镜像和运行测试均从提交代码并行发起（R1/R2/E1/E2），并都汇入汇总结果（R3/R4/E3/E4），且仅当汇总结果后根据‘全部通过’分支进入允许发布（R5/E5），符合并行执行后汇合决策、任一失败不得进入允许发布的规则。",
+      "evidence": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [
+    "diagram_structure",
+    "execution_quality",
+    "diagram_quality"
+  ],
+  "langfuseScoreErrors": {}
+}

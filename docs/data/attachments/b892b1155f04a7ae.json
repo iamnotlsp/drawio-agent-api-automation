@@ -1,0 +1,40 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-2fb08f0dfc074cb0964bce60956253cb",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-2fb08f0dfc074cb0964bce60956253cb",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "e7439df7c278c8a75cdd22138083e374"
+        }
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-2fb08f0dfc074cb0964bce60956253cb",
+        "seq": 3,
+        "type": "run_failed",
+        "data": {
+          "message": "图片会话已过期，请重新上传图片。"
+        }
+      }
+    }
+  ]
+}

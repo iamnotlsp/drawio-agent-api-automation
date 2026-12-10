@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配；原画布保留项检查通过
+execution_quality: pass | 模型为qwen3.7-plus（符合P1），且两次调用edit_drawio_structure均返回succeeded（符合P2）
+diagram_quality: pass | 扣减库存节点已正确重命名为预留库存，且有货分支仍连接检查库存到预留库存，缺货路径保持不变。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/50fb0be1d74e7d0d37c682438e904acc

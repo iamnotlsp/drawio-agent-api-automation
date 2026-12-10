@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/analyze_diagram_image_stream",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-af41fcedcad1404f936295d39e294f46",
+    "userId": "pytest-sse-aa7bdff6f0164206a4650d2db1ed896a",
+    "conversationId": "ticket-screenshot-v1",
+    "message": "请把上传的客服工单分派截图重建成一张可编辑的 draw.io 图。逐字保留框内节点文字、箭头方向和分支标签，不要补写原图中没有的步骤。",
+    "imageDataUrl": "***",
+    "agentId": "300001"
+  }
+}

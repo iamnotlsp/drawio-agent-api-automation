@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "requestId": "pytest-83dd746e2710498f8f54375b6f50df4c",
+    "userId": "pytest-sse-db773fcaad0441dd97f9c31050a5e2cb",
+    "conversationId": "inventory-rename-v1",
+    "message": "请在我当前已有的画布上只把「扣减库存」节点的文字改成「预留库存」，在原地修改。保持其余节点的文字、位置、颜色和所有连线完全不变。",
+    "canvasXml": "<mxfile><diagram name=\"评测画布\"><mxGraphModel grid=\"1\" page=\"0\"><root>\n  <mxCell id=\"0\"/>\n  <mxCell id=\"1\" parent=\"0\"/>\n  <mxCell id=\"submit\" parent=\"1\" vertex=\"1\" value=\"提交订单\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;\">\n    <mxGeometry as=\"geometry\" x=\"95\" y=\"55\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"check\" parent=\"1\" vertex=\"1\" value=\"检查库存\" style=\"rhombus;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;\">\n    <mxGeometry as=\"geometry\" x=\"95\" y=\"180\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"deduct\" parent=\"1\" vertex=\"1\" value=\"扣减库存\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;\">\n    <mxGeometry as=\"geometry\" x=\"20\" y=\"350\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"shortage\" parent=\"1\" vertex=\"1\" value=\"提示缺货\" style=\"rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;\">\n    <mxGeometry as=\"geometry\" x=\"245\" y=\"350\" width=\"146\" height=\"66\"/>\n  </mxCell>\n  <mxCell id=\"e_start\" parent=\"1\" edge=\"1\" source=\"submit\" target=\"check\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"e_stock\" parent=\"1\" edge=\"1\" source=\"check\" target=\"deduct\" value=\"有货\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n  <mxCell id=\"e_short\" parent=\"1\" edge=\"1\" source=\"check\" target=\"shortage\" value=\"缺货\" style=\"edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#374151;\">\n    <mxGeometry as=\"geometry\" relative=\"1\"/>\n  </mxCell>\n</root></mxGraphModel></diagram></mxfile>\n",
+    "agentId": "300002"
+  }
+}

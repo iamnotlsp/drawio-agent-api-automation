@@ -1,0 +1,25 @@
+<mxfile><diagram name="评测画布"><mxGraphModel grid="1" page="0"><root>
+  <mxCell id="0"/>
+  <mxCell id="1" parent="0"/>
+  <mxCell id="create" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;" value="创建订单" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="150" y="65"/>
+  </mxCell>
+  <mxCell id="review" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;" value="检查订单" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="150" y="190"/>
+  </mxCell>
+  <mxCell id="complete" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;" value="完成订单" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="40" y="350"/>
+  </mxCell>
+  <mxCell id="revise" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#34516d;" value="退回修改" vertex="1">
+    <mxGeometry as="geometry" height="66" width="146" x="280" y="350"/>
+  </mxCell>
+  <mxCell edge="1" id="review_order" parent="1" source="create" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#607d96;" target="review" value="">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="complete_order" parent="1" source="review" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;strokeColor=#607d96;" target="complete" value="通过">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+  <mxCell edge="1" id="revise_order" parent="1" source="review" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;dashed=1;strokeColor=#607d96;" target="revise" value="退回">
+    <mxGeometry as="geometry" relative="1"/>
+  </mxCell>
+</root></mxGraphModel></diagram></mxfile>

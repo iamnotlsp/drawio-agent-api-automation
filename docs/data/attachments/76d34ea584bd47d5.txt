@@ -1,0 +1,2 @@
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18092/api/v1/gbm/index/query_group_buy_market_config timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18092/api/v1/gbm/index/query_group_buy_market_config status=200 elapsed_ms=3.19 body={"code": "0002", "info": "非法参数", "data": null}
