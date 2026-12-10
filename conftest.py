@@ -152,36 +152,6 @@ def _query_agent_id(api_client, agent_name):
 
 
 @pytest.fixture
-def no_credit_chat_context(
-    api_client,
-    drawio_agent_id,
-    no_credit_user_id
-):
-    response = api_client.post(
-        "/api/v1/create_session",
-        json={
-            "agentId": drawio_agent_id,
-            "userId": no_credit_user_id
-        }
-    )
-
-    assert response.status_code == 200
-
-    result = response.json()
-
-    assert result["code"] == "0000"
-    assert result["data"] is not None
-
-    session_id = result["data"]["sessionId"]
-
-    return {
-        "agent_id": drawio_agent_id,
-        "user_id": no_credit_user_id,
-        "session_id": session_id
-    }
-
-
-@pytest.fixture
 def no_credit_user_id():
     return (
         f"{NO_CREDIT_USER_PREFIX}-"

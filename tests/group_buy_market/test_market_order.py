@@ -77,13 +77,6 @@ class TestMarketOrderApi:
             ),
         ]
     )
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：锁单缺少 outTradeNo 或 notifyConfigVO 时"
-            "返回 0001/未知失败，而不是 0002/非法参数"
-        )
-    )
     @allure.story("订单锁定参数校验")
     @allure.title("缺少交易号或通知配置时应返回非法参数")
     @allure.severity(allure.severity_level.CRITICAL)
@@ -152,13 +145,6 @@ class TestMarketOrderApi:
 
     @pytest.mark.negative
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：不支持的通知类型未在入口校验，"
-            "返回 0001/未知失败，而不是 0002/非法参数"
-        )
-    )
     @allure.story("订单锁定通知配置")
     @allure.title("不支持的通知类型应返回非法参数")
     @allure.severity(allure.severity_level.CRITICAL)
@@ -223,13 +209,6 @@ class TestMarketOrderApi:
 
     @pytest.mark.negative
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：锁单未校验 activityId 与 goodsId 的绑定关系，"
-            "可套用其他商品活动并产生异常价格"
-        )
-    )
     @allure.story("订单锁定活动校验")
     @allure.title("活动与商品不匹配时应拒绝锁单")
     @allure.severity(allure.severity_level.BLOCKER)
@@ -304,13 +283,6 @@ class TestMarketOrderApi:
 
     @pytest.mark.negative
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：加入已有队伍时未校验 teamId 所属活动，"
-            "同一队伍可混入其他活动和商品订单"
-        )
-    )
     @allure.story("订单锁定队伍校验")
     @allure.title("使用其他活动的队伍编号锁单时应被拒绝")
     @allure.severity(allure.severity_level.BLOCKER)

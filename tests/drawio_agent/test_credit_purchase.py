@@ -290,13 +290,6 @@ class TestCreditPurchaseApi:
 
     @pytest.mark.negative
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "已知缺陷：普通购买传入负支付金额时，"
-            "接口仍创建订单并发放额度"
-        ),
-        strict=True
-    )
     @allure.story("购买参数校验")
     @allure.title("支付金额为负数时拒绝购买额度")
     @allure.severity(allure.severity_level.BLOCKER)

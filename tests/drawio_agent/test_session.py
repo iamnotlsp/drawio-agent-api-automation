@@ -27,16 +27,11 @@ def test_create_session_success(api_client, drawio_agent_id):
 
     result = response.json()
 
+    validate(instance=result, schema=CREATE_SESSION_RESPONSE_SCHEMA)
     assert result["code"] == "0000"
     assert result["info"] == "成功"
-    assert result["data"] is not None
-    assert "sessionId" in result["data"]
 
     session_id = result["data"]["sessionId"]
-
-    assert isinstance(session_id, str)
-    assert len(session_id.strip()) > 0
-
     parsed_session_id = UUID(session_id)
 
     assert str(parsed_session_id) == session_id.lower()
@@ -47,10 +42,6 @@ def test_create_session_success(api_client, drawio_agent_id):
 @pytest.mark.parametrize(
     "invalid_agent_id",
     INVALID_AGENT_IDS
-)
-@pytest.mark.xfail(
-    reason="已知缺陷：无效 agentId 被返回为 0001，而不是 E0001",
-    strict=True
 )
 @allure.epic("DrawIOAgent 接口自动化")
 @allure.feature("会话管理")
@@ -71,13 +62,8 @@ def test_create_session_with_invalid_agent_id(
 
     assert response.status_code == 200
 
-    result = response.json()
-
-    validate(
-        instance=result,
-        schema=CREATE_SESSION_RESPONSE_SCHEMA
-    )
-
-    assert result["code"] == "E0001"
-    assert result["info"] == "智能体ID不存在"
-    assert result["data"] is None
+    assert response.json() == {
+        "code": "E0001",
+        "info": "智能体ID不存在",
+        "data": None
+    }

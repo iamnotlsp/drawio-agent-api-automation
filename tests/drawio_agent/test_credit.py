@@ -268,13 +268,6 @@ class TestCreditApi:
         assert order_result["data"]["status"] == "CREDIT_GRANTED"
 
     @pytest.mark.negative
-    @pytest.mark.xfail(
-        reason=(
-            "已知缺陷：成团通知的 teamId 与额度订单不一致时，"
-            "接口仍会发放额度"
-        ),
-        strict=True
-    )
     @allure.story("通知数据校验")
     @allure.title("成团通知 teamId 与订单不一致时拒绝发放")
     @allure.severity(allure.severity_level.BLOCKER)

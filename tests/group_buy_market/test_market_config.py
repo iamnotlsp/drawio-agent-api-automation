@@ -123,13 +123,6 @@ class TestMarketConfigApi:
 
     @pytest.mark.negative
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：无拼团营销配置的 E0002 被控制器统一转换为"
-            " 0001/未知失败"
-        )
-    )
     @allure.story("活动查询业务校验")
     @allure.title("查询不存在的商品时应返回无拼团营销配置")
     @allure.severity(allure.severity_level.CRITICAL)
@@ -170,13 +163,6 @@ class TestMarketConfigApi:
                 id="unknown-channel"
             ),
         ]
-    )
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "已知缺陷：无拼团营销配置的 E0002 被控制器统一转换为"
-            " 0001/未知失败"
-        )
     )
     @allure.story("活动查询业务校验")
     @allure.title("来源或渠道没有配置活动时应返回无拼团营销配置")
