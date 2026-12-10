@@ -1,5 +1,6 @@
 import json
 import logging
+from contextlib import contextmanager
 from time import perf_counter
 
 import allure
@@ -16,6 +17,7 @@ SENSITIVE_KEYWORDS = (
     "secret",
     "api_key",
     "apikey",
+    "imagedataurl",
 )
 MAX_LOG_BODY_LENGTH = 2000
 
@@ -68,6 +70,34 @@ def _attach_json(name, value):
         name=name,
         attachment_type=allure.attachment_type.JSON
     )
+
+
+def _iter_sse_events(response, deadline):
+    pending = bytearray()
+    fields = {}
+    data = []
+
+    for chunk in response.iter_content(chunk_size=None):
+        if perf_counter() >= deadline:
+            raise TimeoutError("等待 SSE 结束事件超时")
+
+        pending.extend(chunk)
+        *lines, pending = pending.split(b"\n")
+        for raw_line in lines:
+            line = raw_line.removesuffix(b"\r").decode("utf-8")
+            if not line:
+                if data:
+                    yield {**fields, "data": json.loads("\n".join(data))}
+                fields.clear()
+                data.clear()
+                continue
+
+            field, _, value = line.partition(":")
+            value = value.removeprefix(" ")
+            if field == "data":
+                data.append(value)
+            elif field in {"event", "id"}:
+                fields[field] = value
 
 
 class ApiClient:
@@ -138,6 +168,13 @@ class ApiClient:
             raise
 
         elapsed_ms = (perf_counter() - started_at) * 1000
+        if kwargs.get("stream"):
+            logger.info(
+                "HTTP stream method=%s url=%s status=%s elapsed_ms=%.2f",
+                method.upper(), url, response.status_code, elapsed_ms
+            )
+            return response
+
         logger.info(
             "HTTP response method=%s url=%s status=%s elapsed_ms=%.2f body=%s",
             method.upper(),
@@ -161,6 +198,37 @@ class ApiClient:
         )
 
         return response
+
+    @contextmanager
+    def open_sse(self, method, path, *, max_duration=90, **kwargs):
+        deadline = perf_counter() + max_duration
+        events_read = []
+        with self.request(
+            method, path, stream=True,
+            headers={"Accept": "text/event-stream"},
+            timeout=(self.timeout, 20), **kwargs
+        ) as response:
+            try:
+                assert response.status_code == 200, (
+                    f"{method} {path}: HTTP {response.status_code} "
+                    f"{_format_response_body(response)}"
+                )
+                assert response.headers.get("Content-Type", "").split(";", 1)[0] == (
+                    "text/event-stream"
+                ), f"{method} {path} 未返回 SSE: {response.headers.get('Content-Type')}"
+
+                def read_events():
+                    for event in _iter_sse_events(response, deadline):
+                        events_read.append(event)
+                        yield event
+
+                yield read_events()
+            finally:
+                _attach_json(f"SSE 响应 {method} {path}", {
+                    "statusCode": response.status_code,
+                    "contentType": response.headers.get("Content-Type"),
+                    "events": events_read,
+                })
 
     def get(self, path, **kwargs):
         return self.request("GET", path, **kwargs)

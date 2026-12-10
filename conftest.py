@@ -1,5 +1,6 @@
 import platform
 from importlib.metadata import version
+from os import getenv
 from pathlib import Path
 from uuid import uuid4
 
@@ -59,6 +60,8 @@ def pytest_sessionfinish(session, exitstatus):
         ),
         "Exit Status": exitstatus
     }
+    if drawio_sha := getenv("DRAWIO_AGENT_SOURCE_SHA"):
+        properties["DrawIOAgent Commit"] = drawio_sha
 
     content = "\n".join(
         f"{key}={value}"
@@ -119,6 +122,11 @@ def drawio_agent_id(api_client):
 @pytest.fixture(scope="session")
 def vision_drawio_agent_id(api_client):
     return _query_agent_id(api_client, "visionDrawIoAgent")
+
+
+@pytest.fixture(scope="session")
+def graph_drawio_agent_id(api_client):
+    return _query_agent_id(api_client, "drawIoGraphAgent")
 
 
 def _query_agent_id(api_client, agent_name):

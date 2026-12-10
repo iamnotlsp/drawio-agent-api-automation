@@ -12,9 +12,9 @@ services:
       - --sql-mode=STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION
     volumes:
       - mysql_test_data:/var/lib/mysql
-      - ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent}/docs/dev-ops/mysql/sql/credit.sql:/docker-entrypoint-initdb.d/10-credit.sql:ro
-      - ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent}/docs/dev-ops/mysql/sql/user_account.sql:/docker-entrypoint-initdb.d/20-user-account.sql:ro
-      - ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent}/docs/dev-ops/mysql/sql/group_buy_market.sql:/docker-entrypoint-initdb.d/30-group-buy-market.sql:ro
+      - ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent-standalone}/docs/dev-ops/mysql/sql/credit.sql:/docker-entrypoint-initdb.d/10-credit.sql:ro
+      - ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent-standalone}/docs/dev-ops/mysql/sql/user_account.sql:/docker-entrypoint-initdb.d/20-user-account.sql:ro
+      - ${GROUP_BUY_INIT_SQL:-../../javaProject/.drawio-ci/group_buy_market.sql}:/docker-entrypoint-initdb.d/30-group-buy-market.sql:ro
     healthcheck:
       test:
         - CMD-SHELL
@@ -69,7 +69,7 @@ services:
 
   drawio-agent:
     build:
-      context: ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent}/ai-agent-scaffold-app
+      context: ${DRAWIO_AGENT_PROJECT_DIR:-../../javaProject/DrawIOAgent-standalone}/ai-agent-scaffold-app
       dockerfile: Dockerfile
     image: drawio-agent:test
     environment:

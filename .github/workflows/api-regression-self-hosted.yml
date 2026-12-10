@@ -1,7 +1,13 @@
 name: API Regression on Self-hosted Runner
+run-name: API regression · ${{ inputs.drawio_sha || 'runner workspace' }}
 
 on:
   workflow_dispatch:
+    inputs:
+      drawio_sha:
+        description: DrawIOAgent commit SHA (leave blank to test the runner workspace)
+        required: false
+        type: string
   push:
     branches:
       - main
@@ -35,13 +41,49 @@ jobs:
       GIT_CONFIG_VALUE_0: openssl
       GIT_CONFIG_KEY_1: http.version
       GIT_CONFIG_VALUE_1: HTTP/1.1
-      DRAWIO_AGENT_PROJECT_DIR: E:/javaProject/DrawIOAgent
+      DRAWIO_AGENT_PROJECT_DIR: E:/javaProject/DrawIOAgent-standalone
       GROUP_BUY_MARKET_PROJECT_DIR: E:/javaProject/group-buy-market
+      GROUP_BUY_INIT_SQL: ${{ vars.GROUP_BUY_INIT_SQL || 'E:/javaProject/.drawio-ci/group_buy_market.sql' }}
       DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Validate DrawIOAgent commit SHA
+        if: inputs.drawio_sha != ''
+        shell: powershell
+        env:
+          DRAWIO_SHA: ${{ inputs.drawio_sha }}
+        run: |
+          if ($env:DRAWIO_SHA -notmatch '\A[0-9a-f]{40}\z') {
+            throw "drawio_sha must be a full DrawIOAgent commit SHA."
+          }
+
+      - name: Checkout DrawIOAgent at the requested commit
+        if: inputs.drawio_sha != ''
+        uses: actions/checkout@v4
+        with:
+          repository: iamnotlsp/DrawIOAgent
+          ref: ${{ inputs.drawio_sha }}
+          path: _drawio_app
+          token: ${{ secrets.DRAWIO_AGENT_CHECKOUT_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Select DrawIOAgent source
+        if: inputs.drawio_sha != ''
+        shell: powershell
+        env:
+          DRAWIO_SHA: ${{ inputs.drawio_sha }}
+        run: |
+          $appDir = (Join-Path $env:GITHUB_WORKSPACE '_drawio_app').Replace('\', '/')
+          $actual = git -C $appDir rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $env:DRAWIO_SHA) {
+            throw "DrawIOAgent checkout does not match the requested SHA."
+          }
+          Write-Host "Testing DrawIOAgent commit $actual"
+          "DRAWIO_AGENT_PROJECT_DIR=$appDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "DRAWIO_AGENT_SOURCE_SHA=$actual" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Clean previous test artifacts
         shell: powershell
@@ -59,7 +101,8 @@ jobs:
 
           $requiredPaths = @(
             "$env:DRAWIO_AGENT_PROJECT_DIR/pom.xml",
-            "$env:GROUP_BUY_MARKET_PROJECT_DIR/pom.xml"
+            "$env:GROUP_BUY_MARKET_PROJECT_DIR/pom.xml",
+            $env:GROUP_BUY_INIT_SQL
           )
           foreach ($path in $requiredPaths) {
             if (-not (Test-Path -LiteralPath $path)) {
