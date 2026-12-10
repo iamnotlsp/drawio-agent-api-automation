@@ -1,0 +1,36 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 15.92,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "activityId": 100124,
+      "goods": {
+        "goodsId": "9890002",
+        "originalPrice": 12.9,
+        "deductionPrice": 10.0,
+        "payPrice": 2.9
+      },
+      "teamList": [
+        {
+          "userId": "pytest-pay-0e84a07e",
+          "teamId": "47247088",
+          "activityId": 100124,
+          "targetCount": 3,
+          "completeCount": 1,
+          "lockCount": 1,
+          "validStartTime": "2026-12-10T10:57:25.000+00:00",
+          "validEndTime": "2027-11-22T16:17:25.000+00:00",
+          "validTimeCountdown": "05:19:59",
+          "outTradeNo": null
+        }
+      ],
+      "teamStatistic": {
+        "allTeamCount": 20,
+        "allTeamCompleteCount": 19,
+        "allTeamUserCount": 58
+      }
+    }
+  }
+}

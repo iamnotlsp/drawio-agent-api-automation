@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "agentId": "300002",
+    "userId": "pytest-sse-d5bcab1e3de944f384dbb732da748fd4",
+    "requestId": "pytest-e48f8efe5c864bc8a42707f0134d53ba-b-recover",
+    "conversationId": "chat-b",
+    "message": "请只回复 OK，无需绘图。",
+    "sessionId": "3536a61a-09fd-4e23-a70f-f2d51ea78c70"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "method": "DELETE",
-  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-6a772a068c9f410f80cf8cf50b3829c5",
-  "timeoutSeconds": 5,
-  "params": {
-    "userId": "pytest-sse-fcf307c0ee7a425383e12716bc7ad0ae"
-  },
-  "json": null
-}

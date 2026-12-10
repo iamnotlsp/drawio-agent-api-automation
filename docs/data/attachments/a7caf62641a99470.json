@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/analyze_diagram_image_stream",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "agentId": "300001",
+    "userId": "pytest-sse-3a989f6742b34afb9c309b5d768e94f9",
+    "requestId": "pytest-b32a306c45fb48a1beaf7103fc62d1a3",
+    "conversationId": "pytest-conversation",
+    "message": "请只回复 OK，无需绘图。"
+  }
+}

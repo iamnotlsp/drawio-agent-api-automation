@@ -1,0 +1,28 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-5e919a62a1cf4109b256843b291cabd9",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-5e919a62a1cf4109b256843b291cabd9",
+        "seq": 2,
+        "type": "run_failed",
+        "data": {
+          "message": "图片会话已过期，请重新上传图片。"
+        }
+      }
+    }
+  ]
+}

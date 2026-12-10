@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/analyze_diagram_image_stream",
+  "timeoutSeconds": [
+    5,
+    20
+  ],
+  "params": null,
+  "json": {
+    "agentId": "300001",
+    "userId": "pytest-sse-03947119926b4f70a25a4063c8db1be4",
+    "requestId": "pytest-a83aee504008463ea7c624d9366235aa-follow",
+    "conversationId": "pytest-conversation",
+    "message": "请说明刚才图中箭头的方向。",
+    "sessionId": "30e82684-da1d-45c0-9b57-761962699c5f"
+  }
+}

@@ -1,0 +1,6 @@
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/credit/purchase_credit_order timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18091/api/v1/credit/purchase_credit_order status=200 elapsed_ms=8.00 body={"code": "0002", "info": "payPrice must be greater than or equal to zero", "data": null}
+INFO     api_client:api_client.py:124 HTTP request method=GET url=http://127.0.0.1:18091/api/v1/credit/query_credit_order/887051242389 timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=GET url=http://127.0.0.1:18091/api/v1/credit/query_credit_order/887051242389 status=200 elapsed_ms=5.18 body={"code": "0000", "info": "成功", "data": null}
+INFO     api_client:api_client.py:124 HTTP request method=GET url=http://127.0.0.1:18091/api/v1/credit/query_credit_account/pytest-negative-price-f849f272 timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=GET url=http://127.0.0.1:18091/api/v1/credit/query_credit_account/pytest-negative-price-f849f272 status=200 elapsed_ms=4.16 body={"code": "0000", "info": "成功", "data": null}

@@ -1,9 +1,0 @@
-{
-  "statusCode": 200,
-  "elapsedMilliseconds": 4.69,
-  "body": {
-    "code": "0002",
-    "info": "payPrice must be greater than or equal to zero",
-    "data": null
-  }
-}
