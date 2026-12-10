@@ -1,0 +1,28 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-7e37434849df4cf6b7a42840e80ac89c",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-7e37434849df4cf6b7a42840e80ac89c",
+        "seq": 2,
+        "type": "run_failed",
+        "data": {
+          "message": "额度不足，请购买额度后继续使用。"
+        }
+      }
+    }
+  ]
+}

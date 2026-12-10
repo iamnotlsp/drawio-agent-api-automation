@@ -1,0 +1,18 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 1708.44,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "type": "user",
+      "content": "OK",
+      "sessionId": "1f076c32-b9c6-477b-975c-508780abadd8",
+      "requestId": "pytest-recovery-ee4620176b584072ac277b0a2eb60a33",
+      "durationMs": 1693,
+      "costCredits": 1,
+      "remainingCredits": 99,
+      "canvasPatched": null
+    }
+  }
+}

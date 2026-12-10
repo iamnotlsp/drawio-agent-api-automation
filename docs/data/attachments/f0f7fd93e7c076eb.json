@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat",
+  "timeoutSeconds": 10,
+  "params": null,
+  "json": {
+    "agentId": "300000",
+    "userId": "pytest-no-credit-79f08318",
+    "sessionId": "bbfe8c63-5ea2-4486-8a53-576e5ec1cb82",
+    "requestId": "pytest-0432be68170e42ddac4939edc25b8fc4"
+  }
+}

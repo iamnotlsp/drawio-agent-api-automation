@@ -1,0 +1,27 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 10.17,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-session-other-90f07ad8",
+      "teamId": null,
+      "orderId": "998635526675",
+      "outTradeNo": "119678790893",
+      "goodsId": "9890002",
+      "goodsName": "Draw.io Agent 对话额度包 - 套餐1 100点",
+      "credits": 100.0,
+      "payPrice": 12.9,
+      "status": "CREDIT_GRANTED",
+      "statusInfo": "额度已发放",
+      "paidTime": "2026-12-10T15:20:23",
+      "grantTime": "2026-12-10T15:20:23",
+      "createTime": "2026-12-10T15:20:22",
+      "updateTime": "2026-12-10T15:20:22",
+      "targetCount": null,
+      "joinedCount": null,
+      "teamStatus": null
+    }
+  }
+}

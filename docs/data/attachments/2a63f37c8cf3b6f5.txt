@@ -1,0 +1,4 @@
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/create_session timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18091/api/v1/create_session status=200 elapsed_ms=4.55 body={"code": "0000", "info": "成功", "data": {"sessionId": "bbfe8c63-5ea2-4486-8a53-576e5ec1cb82"}}
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/chat timeout=10s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18091/api/v1/chat status=200 elapsed_ms=4.82 body={"code": "0002", "info": "额度不足，请购买额度后继续使用", "data": null}

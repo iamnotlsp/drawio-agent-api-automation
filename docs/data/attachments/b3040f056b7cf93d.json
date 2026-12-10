@@ -1,0 +1,14 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 10.23,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "userId": "pytest-team-7f03f388",
+      "teamId": "53792134",
+      "activityId": 100124,
+      "outTradeNo": "467727381964"
+    }
+  }
+}

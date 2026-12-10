@@ -1,0 +1,28 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-b15fb5b625eb464a85e900bd0fba2487",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-b15fb5b625eb464a85e900bd0fba2487",
+        "seq": 2,
+        "type": "run_failed",
+        "data": {
+          "message": "请先上传要分析的图片。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat",
+  "timeoutSeconds": 10,
+  "params": null,
+  "json": {
+    "agentId": "300000",
+    "sessionId": "a4162540-7f9d-48ef-a83d-b1bb2545455f",
+    "requestId": "pytest-722908ab7ab8421887a380456230a56d",
+    "message": "请帮我画一个简单的登录流程图"
+  }
+}

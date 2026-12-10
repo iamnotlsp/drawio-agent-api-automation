@@ -1,0 +1,11 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 4.55,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "sessionId": "bbfe8c63-5ea2-4486-8a53-576e5ec1cb82"
+    }
+  }
+}

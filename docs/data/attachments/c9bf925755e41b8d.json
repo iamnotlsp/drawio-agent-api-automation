@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat",
+  "timeoutSeconds": 60,
+  "params": null,
+  "json": {
+    "agentId": "300000",
+    "userId": "pytest-chat-owner-0d29929e",
+    "sessionId": "b27816e8-a95d-4420-89d4-6a231e87ecde",
+    "requestId": "pytest-shared-128e864b282042278b74b1bd9b56803c",
+    "message": "请只回复：OK"
+  }
+}

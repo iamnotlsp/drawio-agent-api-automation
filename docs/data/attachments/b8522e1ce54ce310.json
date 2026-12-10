@@ -1,0 +1,18 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 4349.36,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "type": "user",
+      "content": "{\"type\":\"user\",\"content\":\"图片展示了一个简单的单向流程关系：\\n\\n- **左侧矩形框**（起始节点）通过一条带箭头的直线指向**右侧矩形框**（目标节点）。\\n- 箭头方向从左到右，表示流程或信息的传递方向是从左侧节点流向右侧节点。\\n\\n整体来看，这是一个最基本的**线性单向流程**，表示\"从 A 到 B\"的顺序关系。\"}",
+      "sessionId": "8085ec1f-1ca5-4717-b386-6c8c594218c3",
+      "requestId": "pytest-eaf2e28833864091a54dc89e7838302f",
+      "durationMs": 4301,
+      "costCredits": 1,
+      "remainingCredits": 99,
+      "canvasPatched": null
+    }
+  }
+}
