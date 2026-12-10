@@ -1,0 +1,62 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-2e94e1afc879423e912597571c58ecc4",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-2e94e1afc879423e912597571c58ecc4",
+        "seq": 2,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_failed",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-2e94e1afc879423e912597571c58ecc4",
+        "seq": 3,
+        "type": "stage_failed",
+        "data": {
+          "type": "stage_failed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": 0,
+          "summary": "无法读取图片数据"
+        }
+      }
+    },
+    {
+      "event": "run_failed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-2e94e1afc879423e912597571c58ecc4",
+        "seq": 4,
+        "type": "run_failed",
+        "data": {
+          "message": "无法读取图片，请重新上传。"
+        }
+      }
+    }
+  ]
+}

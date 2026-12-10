@@ -1,7 +1,0 @@
-{
-  "method": "GET",
-  "url": "http://127.0.0.1:18091/api/v1/credit/query_credit_account/pytest-sse-eb274d5499e24526a4130f089737c3a9",
-  "timeoutSeconds": 5,
-  "params": null,
-  "json": null
-}

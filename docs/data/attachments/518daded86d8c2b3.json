@@ -1,0 +1,69 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516-follow",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516-follow",
+        "seq": 2,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516-follow",
+        "seq": 3,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": 2547,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516-follow",
+        "seq": 4,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "图中箭头的方向是从左向右，即从左侧的矩形框指向右侧的矩形框。",
+          "sessionId": "bb03c45c-31fd-416d-add3-736a469119e4",
+          "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516-follow",
+          "durationMs": 2549,
+          "costCredits": 1,
+          "remainingCredits": 98,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

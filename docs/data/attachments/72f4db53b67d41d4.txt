@@ -1,0 +1,4 @@
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18092/api/v1/gbm/index/query_group_buy_market_config timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18092/api/v1/gbm/index/query_group_buy_market_config status=200 elapsed_ms=12.01 body={"code": "0000", "info": "成功", "data": {"activityId": 100125, "goods": {"goodsId": "9890003", "originalPrice": 59.9, "deductionPrice": 40.0, "payPrice": 19.9}, "teamList": [], "teamStatistic": {"allTeamCount": 7, "allTeamCompleteCount": 7, "allTeamUserCount": 21}}}
+INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18092/api/v1/gbm/trade/lock_market_pay_order timeout=5s
+INFO     api_client:api_client.py:178 HTTP response method=POST url=http://127.0.0.1:18092/api/v1/gbm/trade/lock_market_pay_order status=200 elapsed_ms=6.49 body={"code": "E0002", "info": "无拼团营销配置", "data": null}

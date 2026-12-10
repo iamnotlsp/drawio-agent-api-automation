@@ -1,0 +1,85 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+        "seq": 2,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "context_usage",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+        "seq": 3,
+        "type": "context_usage",
+        "data": {
+          "sessionId": "018130b5-6b51-4972-adbe-aa5d36f5a673",
+          "inputTokens": "***",
+          "inputBudget": 32000,
+          "compactionStatus": "idle",
+          "lastCompaction": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+        "seq": 4,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "agent_drawio_graph",
+          "durationMs": 3647,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+        "seq": 5,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "OK",
+          "sessionId": "018130b5-6b51-4972-adbe-aa5d36f5a673",
+          "requestId": "pytest-04f73e3344354c38a5e188dd4a646101-b",
+          "durationMs": 3648,
+          "costCredits": 1,
+          "remainingCredits": 98,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

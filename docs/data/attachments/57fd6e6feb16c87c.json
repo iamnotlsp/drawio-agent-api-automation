@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "url": "http://127.0.0.1:18091/api/v1/credit/query_credit_account/pytest-negative-price-3c39a296",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": null
+}

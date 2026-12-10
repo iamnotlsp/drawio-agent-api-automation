@@ -1,6 +1,0 @@
-INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 timeout=(5, 20)s
-INFO     api_client:api_client.py:172 HTTP stream method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 status=200 elapsed_ms=4.26
-INFO     api_client:api_client.py:124 HTTP request method=GET url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-4f73edf207264ce09b24b5e2680767eb timeout=(5, 20)s
-INFO     api_client:api_client.py:172 HTTP stream method=GET url=http://127.0.0.1:18091/api/v1/chat_stream_v2/pytest-4f73edf207264ce09b24b5e2680767eb status=200 elapsed_ms=25.09
-INFO     api_client:api_client.py:124 HTTP request method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 timeout=(5, 20)s
-INFO     api_client:api_client.py:172 HTTP stream method=POST url=http://127.0.0.1:18091/api/v1/chat_stream_v2 status=200 elapsed_ms=3.97

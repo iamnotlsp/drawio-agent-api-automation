@@ -1,0 +1,103 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 2,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 3,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": 0,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 4,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 5,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": 3056,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+        "seq": 6,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "图中展示了一个非常简单的线性流程：\n\n1. **起始节点**：左侧的矩形框代表流程的起点或第一个步骤。\n2. **流向**：中间的箭头表示方向，说明流程是单向的。\n3. **结束节点**：右侧的矩形框代表流程的终点或下一个步骤。\n\n整体来看，它表示从“状态A”直接流向“状态B”的过程。",
+          "sessionId": "bb03c45c-31fd-416d-add3-736a469119e4",
+          "requestId": "pytest-69763ec232bc4b3fb93f6d590ef38516",
+          "durationMs": 3066,
+          "costCredits": 1,
+          "remainingCredits": 99,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/chat_stream_v2",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": {
+    "agentId": "300002",
+    "userId": "pytest-no-credit-ee5ecab4",
+    "requestId": "invalid/id",
+    "conversationId": "pytest-conversation",
+    "message": "请只回复 OK，无需绘图。"
+  }
+}
