@@ -1,0 +1,16 @@
+{
+  "statusCode": 200,
+  "elapsedMilliseconds": 3.82,
+  "body": {
+    "code": "0000",
+    "info": "成功",
+    "data": {
+      "teamId": "44291068",
+      "grantedOutTradeNoList": [],
+      "skippedOutTradeNoList": [
+        "495473027438"
+      ],
+      "failedOutTradeNoList": []
+    }
+  }
+}

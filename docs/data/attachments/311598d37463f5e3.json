@@ -1,0 +1,126 @@
+{
+  "caseId": "shipping-insert-v1",
+  "title": "局部修改：在指定连线上插入一步",
+  "mode": "canvas",
+  "prompt": "请在当前已有的发货图中，只在「确认库存 → 发货」这条连线上插入一个节点，文字为「打印面单」。保留原来的「库存充足」分支含义和其他所有节点的位置、分支及连线。",
+  "requestId": "pytest-40008aee8a664c1d853861bb72104857",
+  "traceId": "980d64cb6d19b1c89dc769f9cac2c374",
+  "traceUrl": null,
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "接收订单",
+      "target": "确认库存"
+    },
+    {
+      "id": "R2",
+      "source": "确认库存",
+      "target": "打印面单",
+      "label": "库存充足"
+    },
+    {
+      "id": "R3",
+      "source": "打印面单",
+      "target": "发货"
+    },
+    {
+      "id": "R4",
+      "source": "确认库存",
+      "target": "通知补货",
+      "label": "库存不足"
+    },
+    {
+      "id": "R5",
+      "source": "发货",
+      "target": "通知客户"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "接收订单",
+      "确认库存",
+      "发货",
+      "通知补货",
+      "通知客户",
+      "打印面单"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "接收订单",
+        "target": "确认库存",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "确认库存",
+        "target": "打印面单",
+        "label": "库存充足"
+      },
+      {
+        "id": "E3",
+        "source": "确认库存",
+        "target": "通知补货",
+        "label": "库存不足"
+      },
+      {
+        "id": "E4",
+        "source": "发货",
+        "target": "通知客户",
+        "label": ""
+      },
+      {
+        "id": "E5",
+        "source": "打印面单",
+        "target": "发货",
+        "label": ""
+      }
+    ]
+  },
+  "observations": [],
+  "canvasVerification": {
+    "id": "C1",
+    "requestedEdit": {
+      "kind": "insert",
+      "cellId": "to_ship",
+      "label": "打印面单"
+    },
+    "violations": []
+  },
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配；原画布保留项检查通过",
+      "evidence": [
+        "E1",
+        "E2",
+        "E5",
+        "E3",
+        "E4",
+        "C1"
+      ]
+    },
+    "execution_quality": {
+      "status": "unavailable",
+      "reason": "Langfuse 运行记录 请求失败或响应不可用：SSLError",
+      "evidence": []
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "打印面单节点正确插入在库存充足路径上（E2源为确认库存、目标为打印面单且label为库存充足），且发货前必经打印面单（E5源为打印面单、目标为发货），确认库存不再直连发货，库存不足分支仍连通知补货（E3）",
+      "evidence": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "E2",
+        "E3",
+        "E5"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [],
+  "langfuseScoreErrors": {}
+}

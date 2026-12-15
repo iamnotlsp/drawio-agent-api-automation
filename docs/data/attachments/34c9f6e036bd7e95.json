@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18092/api/v1/gbm/trade/settlement_market_pay_order",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": {
+    "userId": "pytest-team-344ad049",
+    "source": "s01",
+    "channel": "c01",
+    "outTradeNo": "848183235904",
+    "outTradeTime": "2026-12-15T12:49:49.617973+00:00"
+  }
+}

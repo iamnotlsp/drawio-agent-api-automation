@@ -1,0 +1,115 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "920c3315a4943279d562411bb2c7ab0e"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 4,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": 0,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 5,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 6,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": 3716,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+        "seq": 7,
+        "type": "run_completed",
+        "data": {
+          "type": "user",
+          "content": "这是一个非常简单的流程图，包含以下要素：\n\n**流程描述：**\n- **两个节点**：左侧和右侧各有一个矩形框（代表流程中的步骤或状态）\n- **单向连接**：一条带箭头的直线从左侧矩形指向右侧矩形，表示流程从左向右进行\n\n**整体含义：**\n该图表示一个从起点到终点的简单线性流程，左侧节点是起始步骤，右侧节点是后续步骤或结果。由于节点内没有文字标注，这是一个抽象的流程示意图，可以理解为\"从A到B\"的基本流程关系。",
+          "sessionId": "f051e7a5-d6dd-4023-9f52-a34c5b3077b0",
+          "requestId": "pytest-478ea305618f474f95b157faf8f768fb",
+          "durationMs": 3720,
+          "costCredits": 1,
+          "remainingCredits": 99,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

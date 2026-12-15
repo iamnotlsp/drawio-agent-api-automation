@@ -1,0 +1,183 @@
+{
+  "statusCode": 200,
+  "contentType": "text/event-stream",
+  "events": [
+    {
+      "event": "run_started",
+      "id": "1",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 1,
+        "type": "run_started",
+        "data": null
+      }
+    },
+    {
+      "event": "trace_context",
+      "id": "2",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 2,
+        "type": "trace_context",
+        "data": {
+          "traceId": "e8f87322fde050c1b755d5b50b6e1c4e"
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "3",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 3,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "4",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 4,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-1",
+          "parentStepId": null,
+          "name": "read_uploaded_image",
+          "durationMs": 0,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "5",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 5,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_started",
+      "id": "6",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 6,
+        "type": "tool_started",
+        "data": {
+          "type": "tool_started",
+          "stepId": "step-3",
+          "parentStepId": "step-2",
+          "name": "render_drawio_graph",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "tool_completed",
+      "id": "7",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 7,
+        "type": "tool_completed",
+        "data": {
+          "type": "tool_completed",
+          "stepId": "step-3",
+          "parentStepId": "step-2",
+          "name": "render_drawio_graph",
+          "durationMs": 4,
+          "summary": "生成 5 个节点、5 条连线"
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "8",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 8,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-2",
+          "parentStepId": null,
+          "name": "agent_image_to_drawio_direct",
+          "durationMs": 8428,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_started",
+      "id": "9",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 9,
+        "type": "stage_started",
+        "data": {
+          "type": "stage_started",
+          "stepId": "step-4",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": null,
+          "summary": null
+        }
+      }
+    },
+    {
+      "event": "stage_completed",
+      "id": "10",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 10,
+        "type": "stage_completed",
+        "data": {
+          "type": "stage_completed",
+          "stepId": "step-4",
+          "parentStepId": null,
+          "name": "validate_final_drawio",
+          "durationMs": 1,
+          "summary": "校验通过"
+        }
+      }
+    },
+    {
+      "event": "run_completed",
+      "id": "11",
+      "data": {
+        "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+        "seq": 11,
+        "type": "run_completed",
+        "data": {
+          "type": "drawio",
+          "content": "<mxfile><diagram name=\"预约流程图\"><mxGraphModel grid=\"1\" page=\"0\"><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"n1\" parent=\"1\" vertex=\"1\" value=\"选择时段\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"64\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n2\" parent=\"1\" vertex=\"1\" value=\"检查时段\" style=\"rhombus;fillColor=#fff2d5;strokeColor=#c89335;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"242\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n3\" parent=\"1\" vertex=\"1\" value=\"提示重选\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"64\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n4\" parent=\"1\" vertex=\"1\" value=\"创建预约\" style=\"rounded=1;fillColor=#e7f0fc;strokeColor=#648abd;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"310\" y=\"420\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"n5\" parent=\"1\" vertex=\"1\" value=\"发送确认\" style=\"ellipse;fillColor=#e2f4ea;strokeColor=#52906f;whiteSpace=wrap;html=0;fontSize=14;fontColor=#23354a;spacing=6;\"><mxGeometry as=\"geometry\" x=\"187\" y=\"598\" width=\"168\" height=\"72\"/></mxCell><mxCell id=\"e1\" parent=\"1\" edge=\"1\" source=\"n1\" target=\"n2\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e2\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n3\" value=\"不可用\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e3\" parent=\"1\" edge=\"1\" source=\"n2\" target=\"n4\" value=\"可用\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell><mxCell id=\"e4\" parent=\"1\" edge=\"1\" source=\"n3\" target=\"n1\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;\"><mxGeometry as=\"geometry\" relative=\"1\"><Array as=\"points\"><mxPoint x=\"148\" y=\"520\"/><mxPoint x=\"534\" y=\"520\"/><mxPoint x=\"534\" y=\"36\"/><mxPoint x=\"271\" y=\"36\"/></Array></mxGeometry></mxCell><mxCell id=\"e5\" parent=\"1\" edge=\"1\" source=\"n4\" target=\"n5\" value=\"\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#566b83;labelBackgroundColor=#ffffff;\"><mxGeometry as=\"geometry\" relative=\"1\"/></mxCell></root></mxGraphModel></diagram></mxfile>",
+          "sessionId": "7ed6e90a-48e6-4c5d-adc9-715a29d68f17",
+          "requestId": "pytest-78cdef3942214331be7ee8990fa5e2cf",
+          "durationMs": 8439,
+          "costCredits": 1,
+          "remainingCredits": 99,
+          "canvasPatched": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: unavailable | Langfuse 运行记录 请求失败或响应不可用：SSLError
+diagram_quality: pass | 生成图中所有边均与要求一致：E1对应R1，E2对应R2（账单→财务组），E3对应R3（技术→技术组），E4对应R4（其他→客服组），无串联三组或补全未提供去向。
+Langfuse trace: 829b321a0e6cbdb7523d33764fe8bdce

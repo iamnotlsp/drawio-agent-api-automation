@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18092/api/v1/gbm/trade/lock_market_pay_order",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": {
+    "userId": "pytest-team-join-b9c2cd18",
+    "teamId": "95784451",
+    "activityId": 100125,
+    "goodsId": "9890003",
+    "source": "s01",
+    "channel": "c01",
+    "outTradeNo": "870908283500",
+    "notifyConfigVO": {
+      "notifyType": "MQ"
+    }
+  }
+}

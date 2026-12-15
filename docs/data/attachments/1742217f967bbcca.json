@@ -1,0 +1,101 @@
+{
+  "caseId": "ticket-screenshot-v1",
+  "title": "上传截图重建客服工单图",
+  "mode": "image",
+  "prompt": "请把上传的客服工单分派截图重建成一张可编辑的 draw.io 图。逐字保留框内节点文字、箭头方向和分支标签，不要补写原图中没有的步骤。",
+  "requestId": "pytest-c941ef0d274544459476bcd38b6c0ebf",
+  "traceId": "829b321a0e6cbdb7523d33764fe8bdce",
+  "traceUrl": null,
+  "judgeModel": "qwen-plus",
+  "expectedEdges": [
+    {
+      "id": "R1",
+      "source": "接收工单",
+      "target": "识别工单类别"
+    },
+    {
+      "id": "R2",
+      "source": "识别工单类别",
+      "target": "分派财务组",
+      "label": "账单"
+    },
+    {
+      "id": "R3",
+      "source": "识别工单类别",
+      "target": "分派技术组",
+      "label": "技术"
+    },
+    {
+      "id": "R4",
+      "source": "识别工单类别",
+      "target": "分派客服组",
+      "label": "其他"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "接收工单",
+      "识别工单类别",
+      "分派财务组",
+      "分派技术组",
+      "分派客服组"
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "source": "接收工单",
+        "target": "识别工单类别",
+        "label": ""
+      },
+      {
+        "id": "E2",
+        "source": "识别工单类别",
+        "target": "分派财务组",
+        "label": "账单"
+      },
+      {
+        "id": "E3",
+        "source": "识别工单类别",
+        "target": "分派技术组",
+        "label": "技术"
+      },
+      {
+        "id": "E4",
+        "source": "识别工单类别",
+        "target": "分派客服组",
+        "label": "其他"
+      }
+    ]
+  },
+  "observations": [],
+  "canvasVerification": null,
+  "scores": {
+    "diagram_structure": {
+      "status": "pass",
+      "reason": "所需节点、分支标签和连线方向均匹配",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "execution_quality": {
+      "status": "unavailable",
+      "reason": "Langfuse 运行记录 请求失败或响应不可用：SSLError",
+      "evidence": []
+    },
+    "diagram_quality": {
+      "status": "pass",
+      "reason": "生成图中所有边均与要求一致：E1对应R1，E2对应R2（账单→财务组），E3对应R3（技术→技术组），E4对应R4（其他→客服组），无串联三组或补全未提供去向。",
+      "evidence": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  },
+  "langfuseScoresSubmitted": [],
+  "langfuseScoreErrors": {}
+}

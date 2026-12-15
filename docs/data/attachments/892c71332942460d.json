@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18091/api/v1/credit/grant_group_buy_success",
+  "timeoutSeconds": 5,
+  "params": null,
+  "json": {
+    "teamId": "87388240",
+    "outTradeNoList": [
+      "unknown-c94886aa1a6a442398985c9d3e9939ff"
+    ]
+  }
+}

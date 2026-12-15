@@ -1,0 +1,4 @@
+diagram_structure: pass | 所需节点、分支标签和连线方向均匹配
+execution_quality: pass | 使用了指定模型 qwen3.7-plus（证据 M1），且 render_drawio_graph 工具调用成功（证据 T1）
+diagram_quality: pass | 构建镜像和运行测试均由提交代码并行触发（R1/R2），均汇入汇总结果（R3/R4），且仅当汇总结果后‘全部通过’才连允许发布（R5），‘有失败’则连停止发布（R6），完全符合并行汇合后决策、任一失败不得进入允许发布的规则。
+Langfuse trace: https://jp.cloud.langfuse.com/project/cmw0b442r000aad0goiki27ns/traces/d1d17d6774e0a9dad61ab5fe2bffd7b0
