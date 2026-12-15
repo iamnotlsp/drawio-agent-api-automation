@@ -1,0 +1,2 @@
+deployment/*.py text eol=lf
+deployment/*.sh text eol=lf

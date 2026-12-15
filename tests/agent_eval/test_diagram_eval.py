@@ -56,7 +56,10 @@ def _grade(session, model, *, case, rubric, evidence, ids):
 
 def _execution_policies(case):
     if case["mode"] == "image":
-        rule = "请求须读取上传的原图并返回可编辑图；视觉代理可直接输出 XML，无需调用画图工具。"
+        rule = (
+            "应读取上传的原图，返回可编辑图。允许成功调用 render_drawio_graph 或 validate_drawio_xml "
+            "交付，也允许直接返回 XML。图的结构和格式由成图检查判定。"
+        )
     else:
         tool = ("edit_drawio_styles" if case.get("edit", {}).get("kind") == "palette"
                 else "edit_drawio_structure" if case["mode"] == "canvas" else "render_drawio_graph")

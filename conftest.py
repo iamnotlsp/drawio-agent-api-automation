@@ -14,6 +14,10 @@ from testdata import GROUP_BUY_CREDITS, GROUP_BUY_GOODS_ID, GROUP_BUY_GOODS_NAME
 
 def pytest_addoption(parser):
     parser.addoption(
+        "--release-gate", action="store_true",
+        help="Require the complete API and Agent suites for a release build"
+    )
+    parser.addoption(
         "--base-url",
         action="store",
         default="http://127.0.0.1:8091",
@@ -41,7 +45,29 @@ def pytest_collection_modifyitems(items):
         item.add_marker(allure.parent_suite(suite))
 
 
+def _check_release_gate(session):
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    passed = {report.nodeid for report in reporter.stats.get("passed", [])} if reporter else set()
+    selected = {item.nodeid for item in session.items}
+    agents = {item.nodeid for item in session.items if item.get_closest_marker("agent_eval")}
+    api = selected - agents
+    # These are the minimum sizes of the current release suites, not pass-rate targets.
+    if (len(api) < 58 or len(agents) < 10 or selected != passed
+            or reporter.stats.get("skipped") or reporter.stats.get("xpassed")):
+        if reporter:
+            reporter.write_line(
+                f"Release blocked: API {len(api & passed)}/{len(api)} (min 58), "
+                f"Agent {len(agents & passed)}/{len(agents)} (min 10). "
+                "Every selected test must pass.", red=True
+            )
+        return False
+    return True
+
+
 def pytest_sessionfinish(session, exitstatus):
+    if (session.config.getoption("--release-gate") and exitstatus == pytest.ExitCode.OK
+            and not _check_release_gate(session)):
+        session.exitstatus = exitstatus = pytest.ExitCode.TESTS_FAILED
     report_dir = getattr(
         session.config.option,
         "allure_report_dir",

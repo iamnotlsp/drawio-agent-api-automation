@@ -8,6 +8,10 @@ on:
         description: DrawIOAgent commit SHA (leave blank to test the runner workspace)
         required: false
         type: string
+      release:
+        description: Request production deployment of the current DrawIOAgent main commit
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -29,6 +33,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || vars.AUTO_API_REGRESSION == 'true'
     outputs:
       report_ready: ${{ steps.publish_report.outputs.ready }}
+      release_version: ${{ steps.package.outputs.version }}
+      release_digest: ${{ steps.package.outputs.digest }}
+      build_runner: ${{ steps.package.outputs.build_runner }}
     runs-on:
       - self-hosted
       - Windows
@@ -150,6 +157,12 @@ jobs:
             throw "Could not clean up the previous Docker test environment."
           }
           docker compose up -d --build
+          if ($LASTEXITCODE -ne 0) { throw "Docker test startup failed." }
+          $container = docker compose ps -q drawio-agent
+          if ($LASTEXITCODE -ne 0 -or $container -notmatch '^[0-9a-f]{64}$') {
+            throw "Could not identify the tested container."
+          }
+          "container=$container" | Out-File $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Wait for business APIs
         shell: powershell
@@ -205,6 +218,8 @@ jobs:
       - name: Run API regression and Agent evaluation, then generate Allure
         id: test_report
         shell: powershell
+        env:
+          PYTEST_ADDOPTS: ${{ inputs.drawio_sha != '' && github.ref == 'refs/heads/main' && '--release-gate' || '' }}
         run: |
           chcp 65001 > $null
           [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
@@ -228,6 +243,23 @@ jobs:
             -MarkerExpression "not ai_quality or agent_eval" `
             -PythonExecutable $pythonExecutable `
             -AllureExecutable $allureExecutable
+
+      - name: Set up Node for the release frontend
+        if: success() && inputs.drawio_sha != '' && github.ref == 'refs/heads/main'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Package tested DrawIOAgent and React locally
+        id: package
+        if: success() && steps.test_report.outcome == 'success' && inputs.drawio_sha != '' && github.ref == 'refs/heads/main'
+        shell: powershell
+        env:
+          TEST_CONTAINER: ${{ steps.compose.outputs.container }}
+          RELEASE_ROOT: ${{ vars.DRAWIO_RELEASE_ROOT || 'E:/DrawIOAgent-Releases' }}
+        run: |
+          & 'C:\Users\11600\.conda\envs\DrawIOAgentApiTest\python.exe' -X utf8 scripts/package_release.py
+          if ($LASTEXITCODE -ne 0) { throw "Release packaging failed." }
 
       - name: Stop Docker test environment
         if: always() && steps.compose.outcome != 'skipped'
@@ -278,6 +310,42 @@ jobs:
           git commit -m "report: update Allure from run $env:GITHUB_RUN_NUMBER"
           git push origin HEAD:main
           "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+  production:
+    name: Deploy DrawIOAgent and React
+    needs: regression
+    if: >-
+      success() && needs.regression.result == 'success' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      inputs.release && inputs.drawio_sha != '' && needs.regression.outputs.release_digest != '' &&
+      vars.DRAWIO_CD_ENABLED == 'true'
+    permissions:
+      contents: read
+    environment: production
+    runs-on: [self-hosted, Windows, X64, drawio-api]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout deployment client
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify main and transfer the tested release over SSH
+        shell: powershell
+        env:
+          RELEASE_ROOT: ${{ vars.DRAWIO_RELEASE_ROOT || 'E:/DrawIOAgent-Releases' }}
+          BUILD_RUNNER: ${{ needs.regression.outputs.build_runner }}
+          RELEASE_VERSION: ${{ needs.regression.outputs.release_version }}
+          RELEASE_DIGEST: ${{ needs.regression.outputs.release_digest }}
+          DRAWIO_AGENT_SOURCE_SHA: ${{ inputs.drawio_sha }}
+          DRAWIO_READ_TOKEN: ${{ secrets.DRAWIO_AGENT_CHECKOUT_TOKEN || github.token }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          & 'C:\Users\11600\.conda\envs\DrawIOAgentApiTest\python.exe' -X utf8 scripts/upload_release.py
+          if ($LASTEXITCODE -ne 0) { throw "Production deployment failed. Check the deployment log." }
 
   deploy:
     name: Deploy Allure to GitHub Pages

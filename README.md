@@ -7,6 +7,9 @@
 项目使用 Windows self-hosted runner 在本机自动完成 Java 构建、测试环境创建、
 接口回归、Allure 报告生成、环境清理和 GitHub Pages 发布。
 
+应用提交通过完整回归后，Runner 会在本机打包已测试的绘图镜像和同一提交的 React 页面。
+可按 [自动部署与回滚指南](deployment/README.md) 启用云端发布。默认只生成本地发布包。
+
 [![API Regression](https://github.com/iamnotlsp/drawio-agent-api-automation/actions/workflows/api-regression-self-hosted.yml/badge.svg)](https://github.com/iamnotlsp/drawio-agent-api-automation/actions/workflows/api-regression-self-hosted.yml)
 
 [在线查看 Allure 测试报告](https://iamnotlsp.github.io/drawio-agent-api-automation/)
@@ -304,10 +307,12 @@ DrawIOAgent 推送到 main
   → 等待 18091/18092 业务接口就绪
   → pytest 先执行接口回归，再执行 Agent 评测
   → 生成同一份 Allure 报告，记录被测 SHA
+  → 完整回归通过后，按提交和本次运行编号打包后端与前端
   → always() 清理容器、网络和测试数据卷
   → 上传 Allure Artifacts
   → 提交最新 docs 报告
-  → GitHub 托管运行器部署 GitHub Pages
+  → GitHub 托管运行器发布 Allure 到 Pages
+  → 独立的 production 任务在满足发布条件时更新绘图服务和网页
 ```
 
 也可以在测试仓库的 Actions 页面手动运行 `API Regression on Self-hosted Runner`。
