@@ -268,7 +268,9 @@ jobs:
           docker compose down -v --remove-orphans
 
       - name: Upload Allure results
+        id: upload_results
         if: always() && steps.test_report.outputs.ready == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: allure-results-${{ github.run_number }}
@@ -276,12 +278,34 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Retry Allure results upload
+        if: "!cancelled() && steps.upload_results.outcome == 'failure'"
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ github.run_number }}
+          path: allure-results
+          overwrite: true
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload Allure HTML report
+        id: upload_html
         if: always() && steps.test_report.outputs.ready == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: allure-report-${{ github.run_number }}
           path: docs
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Retry Allure HTML upload
+        if: "!cancelled() && steps.upload_html.outcome == 'failure'"
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_number }}
+          path: docs
+          overwrite: true
           if-no-files-found: warn
           retention-days: 14
 
@@ -291,25 +315,38 @@ jobs:
         shell: powershell
         run: |
           if (-not (Test-Path -LiteralPath "docs\index.html")) {
-            "ready=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "ready=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
             Write-Host "No generated report to publish."
             exit 0
           }
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all docs
+          git add --all -- docs
+          if ($LASTEXITCODE -ne 0) { throw "Could not stage Allure report." }
 
-          git diff --cached --quiet
+          git diff --cached --quiet -- docs
           if ($LASTEXITCODE -eq 0) {
-            "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
             Write-Host "Allure report has no changes."
             exit 0
           }
+          if ($LASTEXITCODE -ne 1) { throw "Could not check Allure report changes." }
 
-          git commit -m "report: update Allure from run $env:GITHUB_RUN_NUMBER"
-          git push origin HEAD:main
-          "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          git commit -m "report: update Allure from run $env:GITHUB_RUN_NUMBER" -- docs
+          if ($LASTEXITCODE -ne 0) { throw "Could not commit Allure report." }
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) {
+              "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+              exit 0
+            }
+            if ($attempt -lt 3) {
+              Write-Warning "Allure push failed on attempt $attempt. Retrying."
+              Start-Sleep -Seconds (5 * $attempt)
+            }
+          }
+          throw "Could not push the Allure report. Skipping Pages publication."
 
   production:
     name: Deploy DrawIOAgent and React
