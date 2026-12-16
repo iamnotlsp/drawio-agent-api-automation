@@ -20,10 +20,8 @@
 | 评测维度 | 本轮结果 | 评判依据 |
 | --- | --- | --- |
 | `diagram_structure` | 10 通过 | Python 解析 draw.io XML，检查节点、分支标签、连线方向和应保持不变的画布元素 |
-| `execution_quality` | 8 通过，2 未评分 | LLM 根据 Langfuse 记录判断模型选择、工具调用和执行结果 |
+| `execution_quality` | 10 通过 | LLM 根据 Langfuse 和 SSE 记录核对模型选择与工具调用，其中 8 道由流水线评分，2 道经事后复核 |
 | `diagram_quality` | 10 通过 | LLM 对照题目、评分规则和生成图的节点与边，判断业务逻辑是否正确 |
-
-“插入打印面单”和“重建客服工单图”在读取 Langfuse 时遇到 SSL 错误，过程评分记为 `unavailable`。两题的结构和成图均通过。
 
 > [Actions 第 19 次回归](https://github.com/iamnotlsp/drawio-agent-api-automation/actions/runs/49543294480)中，测试和前后端打包成功。报告上传与推送遇到网络错误，整次工作流标红。随后使用同一批结果[补发报告成功](https://github.com/iamnotlsp/drawio-agent-api-automation/actions/runs/49546410457)。该轮未部署到生产环境。
 
@@ -63,15 +61,6 @@ flowchart LR
 - **[流式请求重放](tests/drawio_agent/test_chat_sse.py)** 断开 SSE 后按事件序号续传。对已完成的文本和图片请求复用 `requestId`，比较结束事件和账户余额，验证不会重复扣费。
 - **[拼团购买额度](tests/e2e/test_credit_purchase_flow.py)** 三个用户加入同一队伍，创建待成团额度订单并依次支付。在限定时间内轮询订单和账户，逐人校验回调后的到账结果。
 
-<details>
-<summary>缺陷修复与回归范围</summary>
-
-曾标记为 `xfail` 的 12 个场景已恢复为普通回归用例，包括无效智能体 ID、成团队伍与订单不匹配、负支付金额、拼团活动配置缺失、锁单缺参、通知类型错误及跨活动加入队伍。旧版聊天和图片接口已退出回归。
-
-并发重复通知与并发锁单属于不同场景。现有测试覆盖重复通知的入账幂等，锁单用例覆盖顺序重复提交。并发锁单仍需单独验证。更多背景见[历史缺陷记录](https://github.com/iamnotlsp/drawio-agent-api-automation/blob/71931093b83cdceb4a14e2f96607942f54240289/README.md#已发现问题)。
-
-</details>
-
 ## CI/CD 与质量门禁
 
 私有应用仓库 `DrawIOAgent` 的 `main` 收到推送后，应用工作流将完整提交 SHA 和 `release=true` 发送给[本仓库的回归工作流](.github/workflows/api-regression-self-hosted.yml)。Windows 自托管 Runner 检出该提交，用 Maven 构建两个 Java 服务，再通过 Docker Compose 启动 MySQL、Redis、RabbitMQ 和业务容器。
@@ -88,23 +77,6 @@ flowchart LR
 [离线部署测试](checks/release_checks.py)覆盖后端启动异常、前端校验失败、传输损坏和回滚中断后的恢复。报告发布和生产部署是两个独立任务，生产部署依赖整个回归作业成功，包括报告附件上传和报告提交。
 
 手动验证指定版本时，在 [Actions](https://github.com/iamnotlsp/drawio-agent-api-automation/actions/workflows/api-regression-self-hosted.yml) 点 **Run workflow**，选择 `main`，填入应用的 40 位 `drawio_sha`，保持 `release` 未勾选即可只测试和打包。留空 SHA 则测试 Runner 本地源码，不打包、不部署。
-
-<details>
-<summary>接入两个仓库、配置 Runner 和生产环境</summary>
-
-| 配置位置 | 需要配置的内容 |
-| --- | --- |
-| 应用仓库 · Actions Secret | `API_REGRESSION_DISPATCH_TOKEN`，仅需对测试仓库拥有 Actions 读写权限 |
-| 测试仓库 · Actions Secrets | `DRAWIO_AGENT_CHECKOUT_TOKEN` 用于读取私有应用仓库内容。模型与追踪使用 `DASHSCOPE_API_KEY`、`LANGFUSE_PUBLIC_KEY`、`LANGFUSE_SECRET_KEY` |
-| 测试仓库 · Actions Variables | `LANGFUSE_BASE_URL` 指定追踪服务。可用 `GROUP_BUY_INIT_SQL` 和 `DRAWIO_RELEASE_ROOT` 覆盖默认路径 |
-| 测试仓库 · 触发开关 | `AUTO_API_REGRESSION` 只控制测试仓库自身的 `main` 推送。应用触发和手动运行均走 `workflow_dispatch`。仅修改 `docs/**` 不触发回归 |
-| 测试仓库 · 生产环境 | 在 `production` 环境配置服务器凭据，仓库变量 `DRAWIO_CD_ENABLED` 控制是否允许发布。安装接收端、配置 SSH 和回滚演练见[部署指南](deployment/README.md) |
-
-Runner 使用 `self-hosted`、`Windows`、`X64`、`drawio-api` 标签。运行前确认 Docker Desktop 已启动，并按本机环境修改工作流中的项目、Python 和 Allure 路径。Runner 离线时任务排队等待。打包和上线需在同一台 Runner 完成。
-
-GitHub Pages 的发布源选择 **GitHub Actions**。在 Allure 的 **Suites → Agent 评测** 打开单题，查看“Agent 评测结果”附件。读取 Langfuse 详情需要对应项目权限。
-
-</details>
 
 ## 本地运行
 
@@ -129,53 +101,6 @@ python -X utf8 -m pytest tests/drawio_agent/test_agent_config.py -q
 # 只跑接口与跨系统回归
 python -X utf8 -m pytest -m "not ai_quality" -v
 
-# 单独评测库存检查题，需配置下方的四项环境变量
+# 单独评测库存检查题，需配置模型和 Langfuse 凭据
 python -X utf8 -m pytest tests/agent_eval -k inventory-branch-v1 -q -s
 ```
-
-<details>
-<summary>用 Docker Compose 复现 CI 的 68 条用例并生成 Allure 报告</summary>
-
-本仓库不含业务服务源码。需要另行准备 DrawIOAgent、group-buy-market 源码和拼团初始化 SQL，以及 JDK、Maven、Docker Compose v2、Node.js 和 Allure CLI。绘图应用使用 Java 17，拼团项目的编译目标为 Java 8。
-
-在当前终端安全注入 `DASHSCOPE_API_KEY`、`LANGFUSE_BASE_URL`、`LANGFUSE_PUBLIC_KEY` 和 `LANGFUSE_SECRET_KEY`。评测后端需要导出 Langfuse 记录并通过 SSE 返回 `trace_context` 事件。`AGENT_EVAL_JUDGE_MODEL` 默认使用 `qwen-plus`，裁判应与被测模型分开。
-
-按本机目录调整路径，再构建服务。以下命令使用独立的 Compose 项目名，端口与 CI 相同，请避免同时运行。
-
-```powershell
-npm install --global allure-commandline
-$env:DRAWIO_AGENT_PROJECT_DIR = "E:/javaProject/DrawIOAgent-standalone"
-$env:GROUP_BUY_MARKET_PROJECT_DIR = "E:/javaProject/group-buy-market"
-$env:GROUP_BUY_INIT_SQL = "E:/javaProject/.drawio-ci/group_buy_market.sql"
-
-mvn -f "$env:DRAWIO_AGENT_PROJECT_DIR/pom.xml" clean package -DskipTests
-if ($LASTEXITCODE -ne 0) { throw "DrawIOAgent build failed" }
-mvn -f "$env:GROUP_BUY_MARKET_PROJECT_DIR/pom.xml" clean package -DskipTests
-if ($LASTEXITCODE -ne 0) { throw "group-buy-market build failed" }
-
-$composeArgs = @("-p", "drawio-local-qa", "-f", "docker-compose.test.yml", "-f", "docker-compose.agent-eval.yml")
-docker compose @composeArgs up -d --build
-```
-
-等待两个业务服务就绪。宿主机通过 `18091` 和 `18092` 访问服务，拼团容器通过 `drawio-agent:8091` 回调。以下脚本会重新生成 `allure-results/` 和 `docs/`，后者是仓库跟踪的报告目录。
-
-```powershell
-$previousOptions = $env:PYTEST_ADDOPTS
-$env:PYTEST_ADDOPTS = "--release-gate"
-try {
-    .\scripts\run_allure.ps1 `
-        -BaseUrl "http://127.0.0.1:18091" `
-        -GroupBuyBaseUrl "http://127.0.0.1:18092" `
-        -DrawioCallbackBaseUrl "http://drawio-agent:8091" `
-        -MarkerExpression "not ai_quality or agent_eval"
-}
-finally {
-    $env:PYTEST_ADDOPTS = $previousOptions
-    docker compose @composeArgs down -v --remove-orphans
-}
-allure open docs
-```
-
-清理命令会删除本次 Compose 项目的测试数据卷。评测配置会采集调用内容，公开报告只应使用可公开的测试数据。发布前请核查附件中的密钥、请求数据和个人信息。
-
-</details>
